@@ -1,0 +1,21 @@
+// Run with the packaged Electron binary in Node mode to exercise its actual native ABI.
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const resources = path.resolve(process.argv[2]);
+const asar = path.join(resources, 'app.asar');
+const load = require('node:module').createRequire(path.join(asar, 'package.json'));
+assert.equal(process.arch, process.env.TARGET_ARCH);
+assert.equal(load('./package.json').version, require('../package.json').version);
+assert.deepEqual(fs.readFileSync(path.join(resources, 'Cola-ssh-LICENSE.txt')), fs.readFileSync('LICENSE'));
+for (const name of ['.env', '配置.txt', 'HANDOFF.md', 'ai-settings.json', 'cola-ssh.db']) {
+  assert(!fs.existsSync(path.join(asar, name)), 'Unexpected file ' + name);
+}
+for (const name of ['dist/main/index.js', 'dist/renderer/index.html', 'dist/preload/index.cjs', 'build/icon.png']) {
+  assert(fs.statSync(path.join(asar, name)).size > 0, 'Missing ' + name);
+}
+const db = new (load('better-sqlite3'))(':memory:');
+assert.equal(db.prepare('SELECT 1 AS ready').get().ready, 1);
+db.close();
+assert.equal(typeof load('ssh2').Client, 'function');
+console.log('Verified', process.platform, process.arch, 'Electron', process.versions.electron);

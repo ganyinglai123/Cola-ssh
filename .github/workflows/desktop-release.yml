@@ -1,0 +1,111 @@
+name: Desktop release
+run-name: Build desktop installers for ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            arch: arm64
+          - os: macos-15-intel
+            arch: x64
+          - os: windows-2022
+            arch: x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      TARGET_ARCH: ${{ matrix.arch }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: |
+          npm install -g pnpm@12.31.0
+          pnpm install --frozen-lockfile
+          node -e "require('assert').strictEqual(process.arch, process.env.TARGET_ARCH)"
+      - name: Build app
+        run: |
+          pnpm typecheck
+          pnpm build
+          pnpm exec electron-builder --dir --publish never
+      - name: Verify app and create macOS image
+        if: runner.os == 'macOS'
+        run: |
+          app=release/mac/Cola-ssh.app
+          if [[ "$TARGET_ARCH" == arm64 ]]; then app=release/mac-arm64/Cola-ssh.app; fi
+          test -d "$app"
+          codesign --force --deep --timestamp=none --sign - "$app"
+          codesign --verify --strict --deep "$app"
+          ELECTRON_RUN_AS_NODE=1 "$app/Contents/MacOS/Cola-ssh" scripts/verify-package.cjs "$app/Contents/Resources"
+          mkdir -p "$RUNNER_TEMP/volume" packages
+          ditto "$app" "$RUNNER_TEMP/volume/Cola-ssh.app"
+          ln -s /Applications "$RUNNER_TEMP/volume/Applications"
+          version=$(node -p 'require("./package.json").version')
+          image="packages/Cola-ssh-${version}-mac-${TARGET_ARCH}.dmg"
+          hdiutil create -volname 'Cola-ssh' -srcfolder "$RUNNER_TEMP/volume" -format UDZO "$image"
+          hdiutil verify "$image"
+      - name: Verify app and create Windows installers
+        if: runner.os == 'Windows'
+        run: |
+          ELECTRON_RUN_AS_NODE=1 release/win-unpacked/Cola-ssh.exe scripts/verify-package.cjs release/win-unpacked/resources
+          pnpm exec electron-builder --win nsis portable --x64 --prepackaged release/win-unpacked --publish never
+          mkdir packages
+          cp release/*.exe packages/
+          test "$(ls packages/*.exe | wc -l)" -eq 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}-${{ matrix.arch }}
+          path: packages/
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: packages
+      - name: Check all four downloads and publish a preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          cd packages
+          for suffix in mac-arm64.dmg mac-x64.dmg win-x64-setup.exe win-x64-portable.exe; do
+            test -s "Cola-ssh-${version}-$suffix"
+          done
+          sha256sum *.dmg *.exe > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          gh release create "v$version" *.dmg *.exe SHA256SUMS.txt ../LICENSE \
+            --target "$GITHUB_SHA" --title "Cola-ssh $version · macOS & Windows" \
+            --notes-file ../docs/RELEASE.md --prerelease

@@ -31,7 +31,11 @@ win:
     - nsis
     - portable
 
+portable:
+  artifactName: "Cola-ssh-${version}-win-${arch}-portable.${ext}"
+
 nsis:
+  artifactName: "Cola-ssh-${version}-win-${arch}-setup.${ext}"
   installerIcon: build/icon.ico
   uninstallerIcon: build/icon.ico
   oneClick: false
