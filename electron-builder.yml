@@ -1,0 +1,45 @@
+appId: com.cola-ssh.app
+productName: Cola-ssh
+copyright: Copyright © 2026 ganyinglai123 and contributors
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - build/icon.png
+  - LICENSE
+  - package.json
+  - "!dist/**/*.map"
+
+extraResources:
+  - from: LICENSE
+    to: Cola-ssh-LICENSE.txt
+
+mac:
+  icon: build/icon.icns
+  target:
+    - dmg
+    - zip
+  category: public.app-category.developer-tools
+  darkModeSupport: true
+
+win:
+  icon: build/icon.ico
+  target:
+    - nsis
+    - portable
+
+nsis:
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Development

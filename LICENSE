@@ -1,0 +1,55 @@
+Cola-ssh Source Available License 1.0
+Copyright (c) 2026 ganyinglai123 and the Cola-ssh contributors
+
+1. Scope and grant
+
+"Software" means the original code, documentation and assets in this
+repository, including copies and any parts retained in modified versions,
+to the extent the respective contributors can license them. Third-party
+components remain under their own licenses.
+
+Subject to every condition below, each contributor grants you a worldwide,
+royalty-free, non-exclusive copyright license to use, run, study, copy,
+modify, and distribute the Software in source or binary form, including
+commercially. No trademark rights are granted.
+
+2. Anthropic and Claude exclusion
+
+No rights under this license are granted to Anthropic, PBC, its subsidiaries
+or entities it controls, or to anyone acting on their behalf in that capacity.
+You may not exercise the licensed rights for any of those entities.
+
+You may not submit, expose or otherwise provide the Software, in whole or in
+part, to Claude, Claude Code, or any other Anthropic model or AI service,
+directly or through an intermediary. This includes providing repository
+access, indexing, analysis, code review, editing, generation, training,
+fine-tuning, evaluation, retrieval and inference. You may not use the
+Software to develop, train, evaluate or improve such models or services.
+You may not knowingly enable someone else to do what this section prohibits.
+
+These restrictions apply to the Software itself. They do not apply to
+independent user data merely because it is processed with the Software.
+
+3. Distribution and contributions
+
+Every distribution must preserve the copyright notices and include this
+license in full. Identify modified versions and retain these conditions for
+all included portions of the Software. You may not offer broader rights in
+those portions. By intentionally submitting a contribution for inclusion
+in this project, you license that contribution under these same terms unless
+the maintainers expressly agree otherwise in writing.
+
+4. Limits and termination
+
+This license does not limit rights arising independently under applicable
+law or separate platform terms. Permission under this license terminates
+automatically on breach. No rights are granted by implication.
+
+5. Disclaimer
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, INCLUDING
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT.
+TO THE FULLEST EXTENT PERMITTED BY LAW, NO CONTRIBUTOR IS LIABLE FOR ANY
+CLAIM, LOSS OR DAMAGE ARISING FROM THE SOFTWARE OR ITS USE.
+
+The English text above governs. A Chinese summary appears in README.md.

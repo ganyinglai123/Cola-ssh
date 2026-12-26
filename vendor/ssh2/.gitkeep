@@ -1,0 +1,8 @@
+# Vendor SSH2
+
+Reserved for optional local SSH2 patches. The default build uses the registry package.
+
+If you need to patch ssh2:
+1. Copy the ssh2 package from node_modules to vendor/ssh2
+2. Modify the source
+3. Update package.json dependency to `file:vendor/ssh2`

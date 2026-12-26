@@ -1,0 +1,36 @@
+<p align="center"><img src="docs/brand/preview.png" width="100" alt="Cola-ssh"></p>
+
+# Cola-ssh
+
+[简体中文](README.md) · [License](LICENSE) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+A desktop SSH and SFTP client for managing multiple shells, moving files and troubleshooting terminal output. The current interface is in Simplified Chinese.
+
+> [!IMPORTANT]
+> **No use by Anthropic or with Claude, Claude Code or other Anthropic models and AI services.** Do not submit this project's code, assets or documentation to those services, even indirectly. The [custom source-available license](LICENSE) permits other users to use, modify, sell and redistribute the software subject to its conditions. The exclusion is incompatible with the [Open Source Definition](https://opensource.org/osd).
+
+> [!WARNING]
+> Development preview. Saved SSH passwords, private keys and passphrases are stored in plaintext locally. SSH host keys are not verified. Use isolated test hosts and disposable credentials only.
+
+![Local shell completion](docs/preview/completion.png)
+
+- Organize hosts, open parallel SSH sessions and view opt-in Linux resource metrics.
+- Use arrow keys and Tab to complete common commands locally. Escape dismisses the menu.
+- Upload multiple files with individual progress, download files and edit small UTF-8 text files.
+- Optionally send a reviewed selection and the current conversation to a configured model. Insert a single-line suggestion at an empty shell prompt and review it before pressing Enter.
+
+## Build locally
+
+Tested with Node.js 22.24 and pnpm 12 on macOS arm64. Windows x64 packaging is configured but unverified on hardware. Install native build tools for your operating system if needed.
+
+```sh
+git clone https://github.com/ganyinglai123/Cola-ssh.git
+cd Cola-ssh
+pnpm install --frozen-lockfile
+pnpm run rebuild:native
+pnpm dev
+```
+
+Run `pnpm typecheck`, `pnpm build` and then `pnpm test:smoke` on a desktop with a display. The test uses a temporary profile and loopback SSH, SFTP and AI fixtures. Use `pnpm run pack:dir` for an unpacked app or `pnpm run pack:win` on Windows x64 for NSIS and portable builds.
+
+AI is optional. Configure a compatible endpoint in Settings. The existing Anthropic adapter does not authorize sending project materials to Anthropic. Independent user data is outside the scope of the exclusion. Never share live credentials or private terminal output.
