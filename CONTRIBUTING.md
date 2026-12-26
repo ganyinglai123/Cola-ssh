@@ -28,3 +28,7 @@ pnpm test:smoke
 - 涉及 AI 交互时检查实际发送范围，禁止后台自动发送终端内容或执行建议命令。
 - 修改依赖时同时提交 pnpm-lock.yaml。修改图标时遵循[资源说明](docs/brand/README.md)。
 - 公开讨论限脱敏信息。安全问题请遵循 [SECURITY.md](SECURITY.md)。
+
+## 重拍文档截图
+
+运行 `pnpm build` 后，在支持 2 倍像素密度的桌面上执行 `node tests/electron-smoke.cjs --gallery`。脚本在独立用户目录里创建回环连接，使用模拟 SSH 输出、测试文件和本地模型替身。截图保存到命令打印的临时目录，不会自动覆盖项目文件。请检查截图清晰度、窗口边缘和隐私信息，再把所需的 PNG 放入 docs/preview。

@@ -13,26 +13,29 @@
 
 ![终端中的本地 Git 命令提示和登录信息高亮](docs/preview/completion.png)
 
-## 一次排障流程
+[查看终端原图](docs/preview/completion.png) · [亮色主题](docs/preview/light.png) · [终端设置](docs/preview/settings.png)
 
-1. **连接主机**　在连接中心新建测试连接。用分组、收藏和搜索找回主机，点击终端标签旁的 + 可另开同主机会话。
-2. **查看状态**　底栏可按需显示远端 Linux 主机的 CPU、内存、磁盘和负载。输入 `git ` 或 `systemctl ` 后，用 ↑ ↓ 选择、Tab 补全、Esc 收起。没有候选时 Tab 交给远端 Shell。
-3. **分析报错**　选中一段输出，点击“问 AI”，删去敏感内容后手动发送。单行命令可填入原会话的空提示符，自己检查并按回车执行。
-4. **修改文件**　在文件页通过 SFTP 上传、下载或编辑小型 UTF-8 文本。批量上传显示逐文件进度，遇到同名文件会拒绝覆盖并继续下一项。
+## 管理主机与会话
 
-| 管理多台主机 | 逐项查看上传进度 |
-| --- | --- |
-| ![主机列表](docs/preview/wide-list.png) | ![SFTP 上传](docs/preview/uploading.png) |
+用分组、收藏和搜索找到主机。点击终端标签旁的 + 可以再开一个同主机会话。底栏按需显示远端 Linux 主机的 CPU、内存、磁盘和负载。
 
-<details>
-<summary>查看 AI 侧栏与终端外观设置</summary>
+![连接中心的主机分组、收藏和在线会话](docs/preview/wide-list.png)
 
-![选区问答与命令回填](docs/preview/reply.png)
-![终端设置](docs/preview/settings.png)
+## 终端补全与 AI 排障
 
-</details>
+输入 `git ` 或 `systemctl ` 后，用 ↑ ↓ 选择、Tab 补全、Esc 收起。没有候选时 Tab 交给远端 Shell。
 
-所有截图使用回环测试服务、示例主机与模拟回复。基础 SSH、命令提示和 SFTP 功能无需配置 AI。
+选中报错，点击“问 AI”，删去敏感内容后手动发送。单行命令可填入原会话的空提示符，自己检查并按回车执行。
+
+![终端与 AI 助手并排分析 Nginx 启动失败](docs/preview/reply.png)
+
+## 文件编辑与批量传输
+
+在文件页通过 SFTP 上传、下载或编辑小型 UTF-8 文本。批量上传显示逐文件进度，遇到同名文件会拒绝覆盖并继续下一项。
+
+![SFTP 文件列表、配置编辑器与实时上传进度](docs/preview/uploading.png)
+
+以上为 2280 × 1444 的应用实拍截图，可点击查看原图。演示使用回环测试服务、示例主机与模拟回复。基础 SSH、命令提示和 SFTP 功能无需配置 AI。
 
 ## 从源码运行
 

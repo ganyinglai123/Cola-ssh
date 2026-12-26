@@ -19,6 +19,18 @@ A desktop SSH and SFTP client for managing multiple shells, moving files and tro
 - Upload multiple files with individual progress, download files and edit small UTF-8 text files.
 - Optionally send a reviewed selection and the current conversation to a configured model. Insert a single-line suggestion at an empty shell prompt and review it before pressing Enter.
 
+### Inspect a selected error
+
+![Terminal and AI sidebar](docs/preview/reply.png)
+
+### Edit a file while monitoring uploads
+
+![SFTP upload queue](docs/preview/uploading.png)
+
+[Host library](docs/preview/wide-list.png) · [Light theme](docs/preview/light.png) · [Settings](docs/preview/settings.png)
+
+The screenshots show a local demonstration with simulated hosts and model replies.
+
 ## Build locally
 
 Tested with Node.js 22.24 and pnpm 12 on macOS arm64. Windows x64 packaging is configured but unverified on hardware. Install native build tools for your operating system if needed.

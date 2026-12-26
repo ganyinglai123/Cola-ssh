@@ -2,12 +2,17 @@ const { Server, utils } = require('ssh2');
 const { _electron } = require('playwright-core');
 const path = require('node:path');
 const os = require('node:os');
+const gallery = process.argv.includes('--gallery');
 async function start() {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'cola-test-'));
   console.log('Test data and screenshots', profile);
   const app = await _electron.launch({
     executablePath: process.env.COLABIN || require('electron'),
-    args: [...(process.env.COLABIN ? [] : ['.']), '--user-data-dir=' + profile],
+    args: [
+      ...(process.env.COLABIN ? [] : ['.']),
+      ...(gallery ? ['--force-device-scale-factor=2'] : []),
+      '--user-data-dir=' + profile,
+    ],
     env: {
       ...process.env,
       NODE_ENV: 'production',
@@ -212,6 +217,25 @@ async function test() {
     await shot(name);
   };
   try {
+    if (gallery) {
+      await require('./gallery.cjs')({
+        app,
+        p,
+        profile,
+        btn,
+        nav,
+        label,
+        txt,
+        base,
+        files,
+        dirs,
+        port: server.address().port,
+        output: (text) => shell.write(text),
+        columns: () => windows.at(-1),
+      });
+      assert.deepEqual(errors, []);
+      return;
+    }
     await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(900, 600));
     await txt('连接你的第一台主机').waitFor();
     await check('empty');
@@ -447,7 +471,9 @@ async function test() {
     await p.mouse.up();
     await btn('问 AI').click();
     assert.equal(await label('终端选区').inputValue(), output);
-    assert.ok(await p.getByRole('textbox', { name: '输入问题' }).evaluate((node) => document.activeElement === node));
+    assert.ok(
+      await p.getByRole('textbox', { name: '输入问题' }).evaluate((node) => document.activeElement === node),
+    );
     await check('ask');
     assert.equal(requests.length, 2);
     await btn('发送').click();
