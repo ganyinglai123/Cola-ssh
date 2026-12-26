@@ -6,9 +6,9 @@
 
 A desktop SSH and SFTP client for managing multiple shells, moving files and troubleshooting terminal output. The current interface is in Simplified Chinese.
 
-[![Review the selected Nginx error, insert nginx -t, then press Enter to find the error on line 42](docs/demo/nginx.gif)](https://ganyinglai123.github.io/Cola-ssh/?lang=en#demo)
+![SSH tabs and local command suggestions](docs/preview/completion.png)
 
-**[Watch the 18-second demo](https://ganyinglai123.github.io/Cola-ssh/?lang=en#demo)** with a simulated host and AI reply. If this workflow helps, star the project or [share your use case](https://github.com/ganyinglai123/Cola-ssh/issues/new/choose).
+[Downloads](#download-the-010-preview) · [Feedback](https://github.com/ganyinglai123/Cola-ssh/issues/new/choose) · If Cola-ssh helps you, consider giving it a **Star**.
 
 > [!IMPORTANT]
 > **No use by Anthropic or with Claude, Claude Code or other Anthropic models and AI services.** Do not submit this project's code, assets or documentation to those services, even indirectly. The [custom source-available license](LICENSE) permits other users to use, modify, sell and redistribute the software subject to its conditions. The exclusion is incompatible with the [Open Source Definition](https://opensource.org/osd).
@@ -24,16 +24,14 @@ A desktop SSH and SFTP client for managing multiple shells, moving files and tro
 
 [Release notes and SHA-256 checksums](https://github.com/ganyinglai123/Cola-ssh/releases/tag/v0.1.0). The Mac builds are ad hoc signed and unnotarized. The Windows builds are unsigned.
 
-![Local shell completion](docs/preview/completion.png)
-
 - Organize hosts, open parallel SSH sessions and view opt-in Linux resource metrics.
 - Use arrow keys and Tab to complete common commands locally. Escape dismisses the menu.
 - Upload multiple files with individual progress, download files and edit small UTF-8 text files.
 - Optionally send a reviewed selection and the current conversation to a configured model. Insert a single-line suggestion at an empty shell prompt and review it before pressing Enter.
 
-### Inspect a selected error
+### Configure your AI assistant
 
-![Terminal and AI sidebar](docs/preview/reply.png)
+![AI provider, model and connection settings](docs/preview/ai-settings.png)
 
 ### Edit a file while monitoring uploads
 
@@ -41,7 +39,7 @@ A desktop SSH and SFTP client for managing multiple shells, moving files and tro
 
 [Host library](docs/preview/wide-list.png) · [Light theme](docs/preview/light.png) · [Settings](docs/preview/settings.png)
 
-The screenshots show a local demonstration with simulated hosts and model replies.
+Screenshots use isolated test data.
 
 ## Build locally
 

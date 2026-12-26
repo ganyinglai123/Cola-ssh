@@ -10,14 +10,11 @@
     />
     <meta name="theme-color" content="#0d1110" />
     <meta property="og:title" content="Cola-ssh · SSH & SFTP for macOS and Windows" />
-    <meta property="og:image" content="https://ganyinglai123.github.io/Cola-ssh/demo/share.png" />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="640" />
-    <meta property="og:image:alt" content="Cola-ssh 的 SSH 终端和 AI 排障建议" />
-    <meta
-      property="og:description"
-      content="选中 SSH 报错，检查后发给自己的 AI。命令填回原会话，按回车才执行。看 18 秒的 Nginx 排障演示。"
-    />
+    <meta property="og:image" content="https://ganyinglai123.github.io/Cola-ssh/brand/product.png" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:alt" content="Cola-ssh 多会话 SSH 客户端与本地命令补全" />
+    <meta property="og:description" content="适用于 macOS 和 Windows 的桌面 SSH 客户端。多会话、命令补全、SFTP 文件传输和可选的 AI 助手。" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content="https://ganyinglai123.github.io/Cola-ssh/" />
     <link rel="icon" href="brand/preview.png" />
@@ -69,10 +66,9 @@
         <canvas aria-hidden="true"></canvas>
         <h1><span data-en="One terminal. Many hosts.">多台主机，一个终端</span><i aria-hidden="true"></i></h1>
         <p
-          data-en="SSH and SFTP for macOS and Windows. Ask your AI about an error, review the command and press Enter yourself."
+          data-en="Switch SSH sessions, edit files over SFTP and troubleshoot with optional AI. Built for macOS and Windows."
         >
-          在 macOS 和 Windows 上管理 SSH 会话与 SFTP 文件。<br />选中报错问
-          AI，建议命令填回终端，按回车才执行。
+          适用于 macOS 和 Windows 的 SSH 客户端。<br />多会话、本地命令补全、SFTP 文件传输和可选的 AI 助手。
         </p>
         <div class="actions">
           <a class="primary" href="#downloads"
@@ -82,47 +78,14 @@
             ><svg><use href="#star" /></svg>Star on GitHub</a
           >
         </div>
-        <a class="play" href="demo/nginx.mp4" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M10 8v8l6-4z" fill="currentColor" stroke="none" />
-          </svg>
-          <span data-en="Watch the Nginx demo · 18s">看 Nginx 排障演示 · 18 秒</span>
-        </a>
       </section>
-      <dialog aria-labelledby="demo-title">
-        <div class="demo-head">
-          <h2 id="demo-title" data-en="Why did Nginx fail to start?">Nginx 为什么启动失败？</h2>
-          <button id="dismiss" aria-label="关闭演示" data-en-label="Close demo" autofocus>×</button>
-        </div>
-        <video
-          controls
-          playsinline
-          preload="none"
-          src="demo/nginx.mp4"
-          aria-label="排障演示，带中英文字幕"
-          data-en-label="Nginx demo with Chinese and English captions"
-        ></video>
-        <p
-          data-en="Simulated server and AI. Review the selection, insert nginx -t, then press Enter to find the error on line 42."
-        >
-          模拟主机与 AI 回复。检查选区，填入 nginx -t，手动回车后定位到第 42 行。
-        </p>
-        <div class="demo-links">
-          <button id="copy-demo" aria-live="polite" data-en="Copy demo link">复制演示链接</button>
-          <a href="https://github.com/ganyinglai123/Cola-ssh"
-            ><svg><use href="#star" /></svg>Star on GitHub</a
-          >
-        </div>
-        <input readonly hidden aria-label="演示链接" data-en-label="Demo link" />
-      </dialog>
       <section class="showcase" aria-label="功能预览" data-en-label="Feature preview">
         <div class="switcher">
           <button
             aria-pressed="true"
             data-image="completion"
-            data-zh="输入 git 和空格，按 Tab 补全。常用命令在本机匹配。"
-            data-tip="Type git and a space, then press Tab. Suggestions are matched locally."
+            data-zh="常用命令在本机匹配。方向键选择，Tab 补全，Esc 收起。"
+            data-tip="Local command suggestions. Use the arrow keys to select, Tab to complete and Esc to dismiss."
           >
             <svg><use href="#terminal" /></svg><span data-en="Terminal">命令补全</span>
           </button>
@@ -144,11 +107,11 @@
           </button>
           <button
             aria-pressed="false"
-            data-image="reply"
-            data-zh="自行配置模型，检查选区后再发送。命令填回终端后，由你按回车执行。"
+            data-image="ai-settings"
+            data-zh="配置自己的模型后，可独立对话或发送经确认的终端选区。命令填回后，手动按回车执行。"
             data-tip="Review selected text before sending it to your model. Insert a command and press Enter yourself."
           >
-            <svg><use href="#spark" /></svg><span data-en="AI help">AI 排障</span>
+            <svg><use href="#spark" /></svg><span data-en="AI help">AI 助手</span>
           </button>
         </div>
         <figure>
@@ -162,7 +125,7 @@
             />
           </a>
           <figcaption>
-            <span id="tip" aria-live="polite">输入 git 和空格，按 Tab 补全。常用命令在本机匹配。</span>
+            <span id="tip" aria-live="polite">常用命令在本机匹配。方向键选择，Tab 补全，Esc 收起。</span>
             <a id="full" href="preview/completion.png" target="_blank" rel="noopener"
               ><span data-en="Full size">查看原图</span><svg><use href="#arrow" /></svg
             ></a>
@@ -228,9 +191,9 @@
         ><a href="https://github.com/ganyinglai123/Cola-ssh/blob/main/LICENSE" data-en="License">许可条款</a>
       </div>
       <p
-        data-en="Screenshots use simulated hosts and replies. Source available. No use of project materials by Anthropic or with Claude or Claude Code."
+        data-en="Screenshots use test data. Source available. No use of project materials by Anthropic or with Claude or Claude Code."
       >
-        截图使用演示主机与模拟回复。源码公开，禁止 Anthropic 使用本项目，禁止通过 Claude 或 Claude Code
+        截图来自隔离测试环境。源码公开，禁止 Anthropic 使用本项目，禁止通过 Claude 或 Claude Code
         处理项目材料。
       </p>
     </footer>

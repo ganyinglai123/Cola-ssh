@@ -1,11 +1,11 @@
 <p align="center"><img src="docs/brand/preview.png" width="112" alt="Cola-ssh"></p>
 <h1 align="center">Cola-ssh</h1>
-<p align="center">macOS 和 Windows 的 SSH / SFTP 客户端。选中报错问 AI，命令填回原会话，按回车才执行。</p>
+<p align="center">适用于 macOS 和 Windows 的多会话 SSH 客户端，支持本地命令补全、SFTP 文件传输和可选的 AI 助手。</p>
 <p align="center"><a href="https://ganyinglai123.github.io/Cola-ssh/">官网</a> · <a href="README.en.md">English</a> · <a href="#从源码运行">从源码运行</a> · <a href="CONTRIBUTING.md">参与贡献</a> · <a href="SECURITY.md">安全说明</a> · <a href="LICENSE">License</a></p>
 
-<p align="center"><a href="https://ganyinglai123.github.io/Cola-ssh/?lang=zh#demo"><img src="docs/demo/nginx.gif" width="880" alt="选中 Nginx 启动报错，确认发送，填回 nginx -t，手动回车后定位到配置第 42 行"></a></p>
+![Cola-ssh 多会话终端与命令补全](docs/preview/completion.png)
 
-**[看 18 秒高清演示](https://ganyinglai123.github.io/Cola-ssh/?lang=zh#demo)** · 演示使用模拟主机和模型回复。喜欢这个操作方式，欢迎点右上角的 **Star**，也欢迎[告诉我你最想解决的终端问题](https://github.com/ganyinglai123/Cola-ssh/issues/new/choose)。
+[下载安装包](#下载-010-预览版) · [查看功能](#管理主机与会话) · [反馈建议](https://github.com/ganyinglai123/Cola-ssh/issues/new/choose)　如果这个工具对你有用，欢迎点右上角的 **Star**。
 
 > [!IMPORTANT]
 > **禁止 Anthropic 使用本项目。禁止将本项目代码、文档和资源交给 Claude、Claude Code 或其他 Anthropic 模型及服务处理。** 详见 [许可条款](LICENSE)。
@@ -23,8 +23,6 @@
 
 [发布说明与 SHA-256 校验文件](https://github.com/ganyinglai123/Cola-ssh/releases/tag/v0.1.0) · macOS 仅有临时签名，未经 Apple 公证。Windows 未做发布者签名。
 
-![终端中的本地 Git 命令提示和登录信息高亮](docs/preview/completion.png)
-
 [查看终端原图](docs/preview/completion.png) · [亮色主题](docs/preview/light.png) · [终端设置](docs/preview/settings.png)
 
 ## 管理主机与会话
@@ -33,13 +31,13 @@
 
 ![连接中心的主机分组、收藏和在线会话](docs/preview/wide-list.png)
 
-## 终端补全与 AI 排障
+## 终端补全与 AI 助手
 
-输入 `git ` 或 `systemctl ` 后，用 ↑ ↓ 选择、Tab 补全、Esc 收起。没有候选时 Tab 交给远端 Shell。
+常用命令在本机匹配。用 ↑ ↓ 选择、Tab 补全、Esc 收起。没有候选时 Tab 交给远端 Shell。
 
 选中报错，点击“问 AI”，删去敏感内容后手动发送。单行命令可填入原会话的空提示符，自己检查并按回车执行。
 
-![终端与 AI 助手并排分析 Nginx 启动失败](docs/preview/reply.png)
+![AI 助手的自定义服务、模型和连接测试选项](docs/preview/ai-settings.png)
 
 ## 文件编辑与批量传输
 
@@ -47,7 +45,7 @@
 
 ![SFTP 文件列表、配置编辑器与实时上传进度](docs/preview/uploading.png)
 
-以上为 2280 × 1444 的应用实拍截图，可点击查看原图。演示使用回环测试服务、示例主机与模拟回复。基础 SSH、命令提示和 SFTP 功能无需配置 AI。
+以上为 2280 × 1444 的应用实拍截图，可点击查看原图。截图来自隔离测试环境。基础 SSH、命令提示和 SFTP 功能无需配置 AI。
 
 ## 从源码运行
 

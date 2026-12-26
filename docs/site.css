@@ -210,7 +210,7 @@ h1 i {
 .showcase {
   position: relative;
   max-width: 990px;
-  margin-top: clamp(22px, 3.8vh, 46px);
+  margin-top: clamp(44px, 7vh, 80px);
 }
 .switcher {
   justify-content: center;
@@ -378,7 +378,7 @@ footer p {
     font-size: clamp(38px, 10vw, 52px);
   }
   .intro p {
-    max-width: 360px;
+    max-width: 345px;
     line-height: 1.7;
     font-size: 15px;
     margin-top: 17px;
@@ -402,7 +402,7 @@ footer p {
     min-height: 46px;
   }
   .showcase {
-    margin-top: 22px;
+    margin-top: 43px;
   }
   .switcher {
     justify-content: space-between;
@@ -468,96 +468,5 @@ footer p {
   }
   h1 i {
     animation: none;
-  }
-}
-.play,
-.demo-head,
-.demo-links,
-.demo-links a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.play {
-  margin: 10px auto 0;
-  width: fit-content;
-  min-height: 44px;
-  color: #c1d5cd;
-  font-size: 15px;
-}
-.play svg,
-.demo-links a {
-  color: var(--mint);
-}
-dialog {
-  width: min(96vw, 1080px);
-  max-width: 96vw;
-  padding: 0;
-  color: var(--ink);
-  background: #101615;
-  border: 1px solid #3b4944;
-  border-radius: 15px;
-}
-dialog::backdrop {
-  background: #010605df;
-}
-body:has(dialog[open]) {
-  overflow: hidden;
-}
-.demo-head,
-.demo-links {
-  justify-content: space-between;
-  padding: 8px 16px;
-  flex-wrap: wrap;
-}
-.demo-head h2 {
-  font-size: clamp(16px, 2vw, 21px);
-}
-#dismiss {
-  width: 42px;
-  height: 42px;
-  font-size: 29px;
-  line-height: 1;
-}
-dialog video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16/9;
-  max-height: 66dvh;
-  background: black;
-}
-dialog p {
-  margin: 16px 16px 0;
-  font-size: 14px;
-  color: var(--sub);
-}
-.demo-links {
-  font-size: 14px;
-  font-weight: 600;
-}
-.demo-links > * {
-  line-height: 44px;
-}
-.demo-links a:hover {
-  color: white;
-}
-dialog input {
-  margin: 0 16px 16px;
-  width: calc(100% - 32px);
-  padding: 8px;
-}
-@media (max-width: 480px) {
-  .play {
-    font-size: 14px;
-  }
-  .demo-head,
-  .demo-links {
-    padding: 6px 12px;
-  }
-  .demo-links {
-    font-size: 13px;
-  }
-  dialog p {
-    margin: 12px 12px 0;
   }
 }
