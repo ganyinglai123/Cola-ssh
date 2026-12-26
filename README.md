@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/brand/preview.png" width="112" alt="Cola-ssh"></p>
 <h1 align="center">Cola-ssh</h1>
 <p align="center">在一个窗口里管理 SSH 会话、传输文件、排查终端报错。</p>
-<p align="center"><a href="README.en.md">English</a> · <a href="#从源码运行">从源码运行</a> · <a href="CONTRIBUTING.md">参与贡献</a> · <a href="SECURITY.md">安全说明</a> · <a href="LICENSE">License</a></p>
+<p align="center"><a href="https://ganyinglai123.github.io/Cola-ssh/">官网</a> · <a href="README.en.md">English</a> · <a href="#从源码运行">从源码运行</a> · <a href="CONTRIBUTING.md">参与贡献</a> · <a href="SECURITY.md">安全说明</a> · <a href="LICENSE">License</a></p>
 
 > [!IMPORTANT]
 > **禁止 Anthropic 使用本项目。禁止将本项目代码、文档和资源交给 Claude、Claude Code 或其他 Anthropic 模型及服务处理。** 详见 [许可条款](LICENSE)。
@@ -10,6 +10,14 @@
 
 > [!WARNING]
 > **0.1.0 开发预览，请仅使用隔离测试环境。** 保存的 SSH 密码、私钥和私钥口令会明文写入本机 SQLite，客户端尚未校验服务器主机密钥。请勿连接生产服务器或保存真实敏感凭据。详见[安全说明](SECURITY.md)。
+
+## 下载 0.1.0 预览版
+
+| macOS · Apple Silicon | macOS · Intel | Windows x64 | Windows x64 |
+| :---: | :---: | :---: | :---: |
+| [M 系列芯片 DMG](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-mac-arm64.dmg) | [Intel DMG](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-mac-x64.dmg) | [安装版 EXE](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-win-x64-setup.exe) | [便携版 EXE](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-win-x64-portable.exe) |
+
+[发布说明与 SHA-256 校验文件](https://github.com/ganyinglai123/Cola-ssh/releases/tag/v0.1.0) · macOS 仅有临时签名，未经 Apple 公证。Windows 未做发布者签名。
 
 ![终端中的本地 Git 命令提示和登录信息高亮](docs/preview/completion.png)
 
@@ -39,7 +47,7 @@
 
 ## 从源码运行
 
-本地验证环境为 macOS Apple Silicon、Node.js 22.24、pnpm 12。Windows x64 提供打包配置，尚未完成真机验证。建议在目标操作系统中安装依赖。编译原生扩展时可能需要 Python 和系统 C++ 构建工具。
+本地验证环境为 macOS Apple Silicon、Node.js 22.24、pnpm 12。Windows x64 已在构建环境验证原生模块，尚未完成真机交互验证。建议在目标操作系统中安装依赖。编译原生扩展时可能需要 Python 和系统 C++ 构建工具。
 
 ```sh
 git clone https://github.com/ganyinglai123/Cola-ssh.git
@@ -60,7 +68,7 @@ pnpm dev
 | `pnpm run pack` | 在 macOS 生成 DMG 和 ZIP |
 | `pnpm run pack:win` | 在 Windows x64 生成安装版和便携版 |
 
-打包结果在 `release/`，上述命令均不自动发布。当前预览未签名。
+打包结果在 `release/`，上述命令均不自动发布。
 
 ## AI 和数据
 

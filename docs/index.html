@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cola-ssh · macOS 和 Windows 的 SSH 终端</title>
+    <meta
+      name="description"
+      content="Cola-ssh 桌面 SSH 客户端。多主机会话、本地命令补全、SFTP 文件传输与可选的 AI 排障。下载 macOS 和 Windows 预览版。"
+    />
+    <meta name="theme-color" content="#0d1110" />
+    <meta property="og:title" content="Cola-ssh · SSH & SFTP for macOS and Windows" />
+    <meta property="og:image" content="https://ganyinglai123.github.io/Cola-ssh/preview/completion.png" />
+    <meta property="og:url" content="https://ganyinglai123.github.io/Cola-ssh/" />
+    <link rel="icon" href="brand/preview.png" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <svg width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path d="m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.1-5 7.1-1Z" />
+      </symbol>
+      <symbol id="terminal" viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m9-1h6" /></symbol>
+      <symbol id="hosts" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="7" rx="2" />
+        <rect x="3" y="14" width="18" height="7" rx="2" />
+        <path d="M7 6.5h.2M7 17.5h.2" />
+      </symbol>
+      <symbol id="folder" viewBox="0 0 24 24">
+        <path d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0 3h18" />
+      </symbol>
+      <symbol id="spark" viewBox="0 0 24 24">
+        <path d="M10 4Q11 12 18 13Q11 14 10 22Q9 14 2 13Q9 12 10 4ZM19 2v6m-3-3h6" />
+      </symbol>
+      <symbol id="lang" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <ellipse cx="12" cy="12" rx="4.5" ry="9.5" />
+        <path d="M3 12h18" />
+      </symbol>
+    </svg>
+    <header>
+      <a class="brand" href="./"><img src="brand/preview.png" width="43" height="43" alt="" />Cola-ssh</a>
+      <nav aria-label="导航" data-en-label="Navigation">
+        <a href="#downloads" data-en="Downloads">下载</a>
+        <a class="guide" href="https://github.com/ganyinglai123/Cola-ssh#从源码运行" data-en="Docs"
+          >使用文档</a
+        >
+        <a href="https://github.com/ganyinglai123/Cola-ssh"
+          >GitHub <svg><use href="#arrow" /></svg
+        ></a>
+        <button id="language">
+          <svg><use href="#lang" /></svg><span>EN</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <canvas aria-hidden="true"></canvas>
+        <h1><span data-en="One terminal. Many hosts.">多台主机，一个终端</span><i aria-hidden="true"></i></h1>
+        <p
+          data-en="Switch SSH sessions, edit files over SFTP and troubleshoot with optional AI. Built for macOS and Windows."
+        >
+          在 macOS 和 Windows 上切换 SSH 会话、传输文件，<br />选中终端报错，随时问 AI。
+        </p>
+        <div class="actions">
+          <a class="primary" href="#downloads"
+            ><svg><use href="#down" /></svg><span data-en="Download Cola-ssh">下载 Cola-ssh</span></a
+          >
+          <a class="secondary" href="https://github.com/ganyinglai123/Cola-ssh"
+            ><svg><use href="#star" /></svg>Star on GitHub</a
+          >
+        </div>
+      </section>
+      <section class="showcase" aria-label="功能预览" data-en-label="Feature preview">
+        <div class="switcher">
+          <button
+            aria-pressed="true"
+            data-image="completion"
+            data-zh="输入 git 和空格，按 Tab 补全。常用命令在本机匹配。"
+            data-tip="Type git and a space, then press Tab. Suggestions are matched locally."
+          >
+            <svg><use href="#terminal" /></svg><span data-en="Terminal">命令补全</span>
+          </button>
+          <button
+            aria-pressed="false"
+            data-image="wide-list"
+            data-zh="按分组、收藏或在线状态找到主机，同一主机可开多个会话。"
+            data-tip="Organize hosts by group, favorite or status. Open multiple sessions per host."
+          >
+            <svg><use href="#hosts" /></svg><span data-en="Hosts">主机管理</span>
+          </button>
+          <button
+            aria-pressed="false"
+            data-image="uploading"
+            data-zh="编辑远端配置文件，同时查看每个文件的上传进度。"
+            data-tip="Edit a remote file while tracking each upload in the queue."
+          >
+            <svg><use href="#folder" /></svg><span data-en="SFTP">文件传输</span>
+          </button>
+          <button
+            aria-pressed="false"
+            data-image="reply"
+            data-zh="自行配置模型，检查选区后再发送。命令填回终端后，由你按回车执行。"
+            data-tip="Review selected text before sending it to your model. Insert a command and press Enter yourself."
+          >
+            <svg><use href="#spark" /></svg><span data-en="AI help">AI 排障</span>
+          </button>
+        </div>
+        <figure>
+          <a class="screen" href="preview/completion.png" target="_blank" rel="noopener">
+            <img
+              src="preview/completion.png"
+              width="2280"
+              height="1444"
+              fetchpriority="high"
+              alt="Cola-ssh 命令补全"
+            />
+          </a>
+          <figcaption>
+            <span id="tip" aria-live="polite">输入 git 和空格，按 Tab 补全。常用命令在本机匹配。</span>
+            <a id="full" href="preview/completion.png" target="_blank" rel="noopener"
+              ><span data-en="Full size">查看原图</span><svg><use href="#arrow" /></svg
+            ></a>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="downloads">
+        <h2 data-en="Download Cola-ssh">下载 Cola-ssh</h2>
+        <a class="version" href="https://github.com/ganyinglai123/Cola-ssh/releases/tag/v0.1.0"
+          ><span data-en="v0.1.0 Preview · Release notes">v0.1.0 预览版 · 发布说明</span
+          ><svg><use href="#arrow" /></svg
+        ></a>
+        <p
+          class="warning"
+          data-en="For isolated testing only. SSH passwords and private keys are stored in plaintext. Host keys are not verified. Do not use production credentials."
+        >
+          仅供隔离测试。SSH 密码、私钥和口令在本机明文保存，尚未校验主机密钥。请勿使用生产环境凭据。
+        </p>
+        <div class="builds">
+          <a
+            href="https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-mac-arm64.dmg"
+            ><strong>macOS</strong><span data-en="Apple silicon · M series">Apple 芯片 · M 系列</span
+            ><b
+              >DMG <svg><use href="#down" /></svg></b
+          ></a>
+          <a
+            href="https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-mac-x64.dmg"
+            ><strong>macOS</strong><span data-en="Intel · x64">Intel 芯片 · x64</span
+            ><b
+              >DMG <svg><use href="#down" /></svg></b
+          ></a>
+          <a
+            href="https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-win-x64-setup.exe"
+            ><strong>Windows</strong><span data-en="Installer · x64">安装版 · x64</span
+            ><b
+              >EXE <svg><use href="#down" /></svg></b
+          ></a>
+          <a
+            href="https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-win-x64-portable.exe"
+            ><strong>Windows</strong><span data-en="Portable · x64">免安装版 · x64</span
+            ><b
+              >EXE <svg><use href="#down" /></svg></b
+          ></a>
+        </div>
+        <p class="fine">
+          <span data-en="Mac builds are ad hoc signed without notarization. Windows builds are unsigned."
+            >macOS 仅有临时签名，未经 Apple 公证。Windows 未签名。</span
+          >
+          <a
+            href="https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/SHA256SUMS.txt"
+            data-en="SHA-256 checksums"
+            >SHA-256 校验文件</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <strong>Cola-ssh</strong
+        ><a href="https://github.com/ganyinglai123/Cola-ssh/issues" data-en="Feedback">反馈问题</a
+        ><a href="https://github.com/ganyinglai123/Cola-ssh/blob/main/SECURITY.md" data-en="Security"
+          >安全说明</a
+        ><a href="https://github.com/ganyinglai123/Cola-ssh/blob/main/LICENSE" data-en="License">许可条款</a>
+      </div>
+      <p
+        data-en="Screenshots use simulated hosts and replies. Source available. No use of project materials by Anthropic or with Claude or Claude Code."
+      >
+        截图使用演示主机与模拟回复。源码公开，禁止 Anthropic 使用本项目，禁止通过 Claude 或 Claude Code
+        处理项目材料。
+      </p>
+    </footer>
+  </body>
+</html>

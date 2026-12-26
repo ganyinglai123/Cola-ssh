@@ -2,7 +2,7 @@
 
 # Cola-ssh
 
-[简体中文](README.md) · [License](LICENSE) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Website](https://ganyinglai123.github.io/Cola-ssh/?lang=en) · [简体中文](README.md) · [License](LICENSE) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 A desktop SSH and SFTP client for managing multiple shells, moving files and troubleshooting terminal output. The current interface is in Simplified Chinese.
 
@@ -11,6 +11,14 @@ A desktop SSH and SFTP client for managing multiple shells, moving files and tro
 
 > [!WARNING]
 > Development preview. Saved SSH passwords, private keys and passphrases are stored in plaintext locally. SSH host keys are not verified. Use isolated test hosts and disposable credentials only.
+
+## Download the 0.1.0 preview
+
+| macOS · Apple Silicon | macOS · Intel | Windows x64 | Windows x64 |
+| :---: | :---: | :---: | :---: |
+| [DMG for M-series](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-mac-arm64.dmg) | [Intel DMG](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-mac-x64.dmg) | [Installer EXE](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-win-x64-setup.exe) | [Portable EXE](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-win-x64-portable.exe) |
+
+[Release notes and SHA-256 checksums](https://github.com/ganyinglai123/Cola-ssh/releases/tag/v0.1.0). The Mac builds are ad hoc signed and unnotarized. The Windows builds are unsigned.
 
 ![Local shell completion](docs/preview/completion.png)
 
@@ -33,7 +41,7 @@ The screenshots show a local demonstration with simulated hosts and model replie
 
 ## Build locally
 
-Tested with Node.js 22.24 and pnpm 12 on macOS arm64. Windows x64 packaging is configured but unverified on hardware. Install native build tools for your operating system if needed.
+Tested with Node.js 22.24 and pnpm 12 on macOS arm64. Windows x64 packages are built in CI. End-user installation on Windows is unverified. Install native build tools for your operating system if needed.
 
 ```sh
 git clone https://github.com/ganyinglai123/Cola-ssh.git
