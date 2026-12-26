@@ -6,6 +6,10 @@
 
 A desktop SSH and SFTP client for managing multiple shells, moving files and troubleshooting terminal output. The current interface is in Simplified Chinese.
 
+[![Review the selected Nginx error, insert nginx -t, then press Enter to find the error on line 42](docs/demo/nginx.gif)](https://ganyinglai123.github.io/Cola-ssh/?lang=en#demo)
+
+**[Watch the 18-second demo](https://ganyinglai123.github.io/Cola-ssh/?lang=en#demo)** with a simulated host and AI reply. If this workflow helps, star the project or [share your use case](https://github.com/ganyinglai123/Cola-ssh/issues/new/choose).
+
 > [!IMPORTANT]
 > **No use by Anthropic or with Claude, Claude Code or other Anthropic models and AI services.** Do not submit this project's code, assets or documentation to those services, even indirectly. The [custom source-available license](LICENSE) permits other users to use, modify, sell and redistribute the software subject to its conditions. The exclusion is incompatible with the [Open Source Definition](https://opensource.org/osd).
 

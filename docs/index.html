@@ -10,7 +10,15 @@
     />
     <meta name="theme-color" content="#0d1110" />
     <meta property="og:title" content="Cola-ssh · SSH & SFTP for macOS and Windows" />
-    <meta property="og:image" content="https://ganyinglai123.github.io/Cola-ssh/preview/completion.png" />
+    <meta property="og:image" content="https://ganyinglai123.github.io/Cola-ssh/demo/share.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Cola-ssh 的 SSH 终端和 AI 排障建议" />
+    <meta
+      property="og:description"
+      content="选中 SSH 报错，检查后发给自己的 AI。命令填回原会话，按回车才执行。看 18 秒的 Nginx 排障演示。"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content="https://ganyinglai123.github.io/Cola-ssh/" />
     <link rel="icon" href="brand/preview.png" />
     <link rel="stylesheet" href="site.css" />
@@ -61,9 +69,10 @@
         <canvas aria-hidden="true"></canvas>
         <h1><span data-en="One terminal. Many hosts.">多台主机，一个终端</span><i aria-hidden="true"></i></h1>
         <p
-          data-en="Switch SSH sessions, edit files over SFTP and troubleshoot with optional AI. Built for macOS and Windows."
+          data-en="SSH and SFTP for macOS and Windows. Ask your AI about an error, review the command and press Enter yourself."
         >
-          在 macOS 和 Windows 上切换 SSH 会话、传输文件，<br />选中终端报错，随时问 AI。
+          在 macOS 和 Windows 上管理 SSH 会话与 SFTP 文件。<br />选中报错问
+          AI，建议命令填回终端，按回车才执行。
         </p>
         <div class="actions">
           <a class="primary" href="#downloads"
@@ -73,7 +82,40 @@
             ><svg><use href="#star" /></svg>Star on GitHub</a
           >
         </div>
+        <a class="play" href="demo/nginx.mp4" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M10 8v8l6-4z" fill="currentColor" stroke="none" />
+          </svg>
+          <span data-en="Watch the Nginx demo · 18s">看 Nginx 排障演示 · 18 秒</span>
+        </a>
       </section>
+      <dialog aria-labelledby="demo-title">
+        <div class="demo-head">
+          <h2 id="demo-title" data-en="Why did Nginx fail to start?">Nginx 为什么启动失败？</h2>
+          <button id="dismiss" aria-label="关闭演示" data-en-label="Close demo" autofocus>×</button>
+        </div>
+        <video
+          controls
+          playsinline
+          preload="none"
+          src="demo/nginx.mp4"
+          aria-label="排障演示，带中英文字幕"
+          data-en-label="Nginx demo with Chinese and English captions"
+        ></video>
+        <p
+          data-en="Simulated server and AI. Review the selection, insert nginx -t, then press Enter to find the error on line 42."
+        >
+          模拟主机与 AI 回复。检查选区，填入 nginx -t，手动回车后定位到第 42 行。
+        </p>
+        <div class="demo-links">
+          <button id="copy-demo" aria-live="polite" data-en="Copy demo link">复制演示链接</button>
+          <a href="https://github.com/ganyinglai123/Cola-ssh"
+            ><svg><use href="#star" /></svg>Star on GitHub</a
+          >
+        </div>
+        <input readonly hidden aria-label="演示链接" data-en-label="Demo link" />
+      </dialog>
       <section class="showcase" aria-label="功能预览" data-en-label="Feature preview">
         <div class="switcher">
           <button
