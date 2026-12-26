@@ -2,14 +2,6 @@ import { useEffect, useState } from 'react';
 import { cola } from '../../lib/api';
 import { Icon } from '../../Icon';
 
-// Read only system counters. No user-controlled content is interpolated into the command.
-const sample = `export LC_ALL=C
-test -r /proc/stat && test -r /proc/meminfo && test -r /proc/loadavg || exit 2
-awk '/^cpu / {printf "%.0f %.0f\\n", $2+$3+$4+$5+$6+$7+$8+$9, $5+$6; exit}' /proc/stat
-awk '/^MemTotal:/ {t=$2} /^MemAvailable:/ {a=$2} END {print t,a}' /proc/meminfo
-df -Pk / | awk 'END {print $2,$3}'
-awk '{print $1}' /proc/loadavg`;
-
 type Counters = { ticks: number; idle: number; total: number; available: number; disk: number; used: number; load: number };
 type Snapshot = Counters & { cpu?: number };
 
@@ -39,7 +31,7 @@ export function RemoteStatus({ id, host, active, connected }: { id: string; host
     setError('');
     async function update() {
       try {
-        const { code, stdout } = await cola.exec(id, sample);
+        const { code, stdout } = await cola.sample(id);
         if (closed) return;
         if (code !== 0) throw new Error('远程监控需要 Linux 和读取系统指标的权限');
         const current = parseCounters(stdout);

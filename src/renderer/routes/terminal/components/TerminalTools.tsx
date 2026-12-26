@@ -18,7 +18,7 @@ function anchor(term: Terminal, x: number, y: number, width: number, height: num
   };
 }
 
-export function TerminalTools({ term }: { term: Terminal }) {
+export function TerminalTools({ term, finding }: { term: Terminal; finding: boolean }) {
   const enabled = useAtomValue(completionEnabled);
   const [point, setPoint] = useState<Position>();
   const [query, setQuery] = useState<{ selection: string; key: number }>();
@@ -120,7 +120,7 @@ export function TerminalTools({ term }: { term: Terminal }) {
       </div>
       <footer>↑ ↓ 选择　 Tab 补全　 Esc 关闭</footer>
     </div>}
-    {point && <button className="btn ask-selection" style={point} onMouseDown={e => e.preventDefault()}
+    {point && !finding && <button className="btn ask-selection" style={point} onMouseDown={e => e.preventDefault()}
       onClick={() => {
         const selection = term.getSelection();
         if (!selection.trim()) return;

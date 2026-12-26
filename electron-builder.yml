@@ -2,6 +2,10 @@ appId: com.cola-ssh.app
 productName: Cola-ssh
 copyright: Copyright © 2026 ganyinglai123 and contributors
 
+npmRebuild: false
+asarUnpack:
+  - "**/node_modules/node-pty/prebuilds/**/*"
+
 directories:
   output: release
   buildResources: build
@@ -12,12 +16,16 @@ files:
   - LICENSE
   - package.json
   - "!dist/**/*.map"
+  - "!**/node_modules/node-pty/{src,third_party,deps,build,typings}/**"
+  - "!**/node_modules/node-pty/**/*.pdb"
 
 extraResources:
   - from: LICENSE
     to: Cola-ssh-LICENSE.txt
 
 mac:
+  files:
+    - "!**/node_modules/node-pty/prebuilds/win32-*/**"
   icon: build/icon.icns
   target:
     - dmg
@@ -26,6 +34,8 @@ mac:
   darkModeSupport: true
 
 win:
+  files:
+    - "!**/node_modules/node-pty/prebuilds/darwin-*/**"
   icon: build/icon.ico
   target:
     - nsis

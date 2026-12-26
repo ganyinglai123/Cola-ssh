@@ -29,7 +29,8 @@ if (!url) throw new Error('无法启动本地预览');
 // Renderer updates are live. Restart manually for main/preload changes to avoid dropping SSH sessions.
 const child = spawn(electron, ['.'], {
   cwd: root, stdio: 'inherit',
-  env: { ...process.env, NODE_ENV: 'development', VITE_DEV_SERVER: url },
+  env: { ...process.env, NODE_ENV: 'development', VITE_DEV_SERVER: url,
+    COLA_ISOLATED_PREVIEW: process.argv.includes('--preview') ? '1' : process.env.COLA_ISOLATED_PREVIEW },
 });
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.once(signal, () => child.kill(signal));

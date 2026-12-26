@@ -13,9 +13,10 @@ import { NoSession } from '../terminal/page';
 const displaySize = (bytes: number) => bytes < 1024 ? bytes + ' B' :
   bytes < 1048576 ? (bytes / 1024).toFixed(1) + ' KB' : (bytes / 1048576).toFixed(1) + ' MB';
 
-export function SFTPPage({ visible }: { visible: boolean }) {
-  const sessions = useAtomValue(terminalSessionsAtom);
-  const active = useAtomValue(activeConnectionIdAtom);
+export function SFTPPage({ visible, docked }: { visible: boolean; docked: boolean }) {
+  const sessions = useAtomValue(terminalSessionsAtom).filter(s => !s.local);
+  const selected = useAtomValue(activeConnectionIdAtom);
+  const active = sessions.some(s => s.id === selected) ? selected : sessions[0]?.id;
   if (!sessions.length) return <NoSession files />;
   return sessions.map(session => <FileBrowser key={session.id} session={session}
     visible={visible && session.id === active} />);
@@ -27,7 +28,7 @@ function FileBrowser({ session, visible }: { session: TerminalSession; visible: 
   const [cwd, setCwd] = useState('');
   const [items, setItems] = useState<SFTPFileInfo[]>([]);
   const [selected, setSelected] = useState<SFTPFileInfo | null>(null);
-  const [document, setDocument] = useState<{ original: string; text: string; crlf: boolean } | null>(null);
+  const [document, setDocument] = useState<{ original: string; text: string; crlf: boolean; version:string } | null>(null);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -108,17 +109,17 @@ function FileBrowser({ session, visible }: { session: TerminalSession; visible: 
     run('读取文件', async () => {
       if (!file.isFile) throw new Error('仅支持编辑普通文件');
       if (file.size > 2097152) throw new Error('文件超过 2 MB，请下载后查看');
-      const raw: string = await cola.sftpRead(id, file.path);
+      const { text:raw,version } = await cola.sftpRead(id, file.path);
       const text = raw.replaceAll('\r\n', '\n');
-      setDocument({ original: text, text, crlf: raw.includes('\r\n') });
+      setDocument({ original: text, text, version, crlf: raw.includes('\r\n') });
     });
   }
 
   function save() {
     if (!selected || !document || !dirty) return;
     run('保存', async () => {
-      await cola.sftpWrite(id, selected.path, document.crlf ? document.text.replaceAll('\n', '\r\n') : document.text);
-      setDocument({ ...document, original: document.text });
+      const {version} = await cola.sftpWrite(id, selected.path, document.crlf ? document.text.replaceAll('\n', '\r\n') : document.text, document.version);
+      setDocument({ ...document, version, original: document.text });
       markDirty(false);
       setNotice('已保存');
       await list();
@@ -164,7 +165,7 @@ function FileBrowser({ session, visible }: { session: TerminalSession; visible: 
           const result = await cola.sftpUpload(id, cwd).finally(() => uploading.delete(id));
           if (result) {
             await list();
-            setNotice(result.failed ? `${result.failed} 项失败，请查看上传列表` : '上传完成');
+            setNotice(result.failed ? `${result.failed} 项失败，请查看传输列表` : result.canceled ? '已取消传输' : '上传完成');
           }
         })}><Icon name="upload" />上传</button>
       </div>
@@ -192,13 +193,21 @@ function FileBrowser({ session, visible }: { session: TerminalSession; visible: 
         </button>)}
         {!items.length && !busy && !error && online && <p className="muted text-center py-10">目录为空</p>}
       </div>
-      <Uploads id={id} />
+      <Uploads id={id} locked={locked} retry={item => run('重试',async () => {
+        uploading.add(id);
+        try {
+          if (item.direction==='upload') { await window.cola.retryUpload(id,item.id); await list(); }
+          else await cola.sftpDownload(id,item.remotePath);
+        } finally { uploading.delete(id); }
+      })} />
     </div>
     <div className="editor">
       <div className="file-tools">
         <span className="truncate mr-auto" title={selected?.path}>{dirty ? '● ' : ''}{selected?.name || '未选择文件'}</span>
         <button className="btn icon" title="下载" aria-label="下载" disabled={locked || !selected?.isFile} onClick={() => run('下载', async () => {
-          if (await cola.sftpDownload(id, selected!.path)) setNotice('下载完成');
+          uploading.add(id);
+          try { if (await cola.sftpDownload(id, selected!.path)) setNotice('下载完成'); }
+          finally { uploading.delete(id); }
         })}><Icon name="download" /></button>
         <button className="btn icon danger" aria-label="删除" title="删除" disabled={locked || !selected} onClick={remove}><Icon name="trash" /></button>
         <button className="btn primary" disabled={locked || !dirty} onClick={save}>保存</button>

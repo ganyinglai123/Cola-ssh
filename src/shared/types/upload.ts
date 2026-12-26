@@ -2,12 +2,13 @@ export interface UploadItem {
   id: string;
   name: string;
   remotePath: string;
+  direction: 'upload' | 'download';
   total: number;
   sent: number;
-  status: 'queued' | 'uploading' | 'done' | 'failed';
+  speed: number;
+  status: 'queued' | 'uploading' | 'downloading' | 'done' | 'failed' | 'canceled';
   error?: string;
 }
-
 export interface UploadEvent {
   sessionId: string;
   items: UploadItem[];

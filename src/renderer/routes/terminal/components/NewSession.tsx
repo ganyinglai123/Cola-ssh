@@ -1,15 +1,17 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAtomValue } from 'jotai';
 import type { SSHConnectionConfig } from '@shared/types/ssh';
 import { connectionsAtom } from '../../../stores/connection-atoms';
 import { Icon } from '../../../Icon';
-import { maskAtom, useOpenSession } from '../open-session';
+import { pendingAtom } from '../../../stores/terminal-atoms';
+import { maskAtom, useSessionActions } from '../open-session';
 
 export function NewSession({ currentId }: { currentId?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const hosts = useAtomValue(connectionsAtom);
   const masked = useAtomValue(maskAtom);
-  const open = useOpenSession();
+  const { open, local } = useSessionActions();
+  const pending = useAtomValue(pendingAtom);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
@@ -28,6 +30,12 @@ export function NewSession({ currentId }: { currentId?: string }) {
       setError('无法连接，' + (err as Error).message);
     } finally { setBusy(''); }
   }
+
+  useEffect(() => {
+    const handler = () => dialog.current?.previousElementSibling?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    window.addEventListener('cola:new-session', handler);
+    return () => window.removeEventListener('cola:new-session', handler);
+  }, []);
 
   return <>
     <button className="btn icon" aria-label="新建会话" title="新建会话" onClick={event => {
@@ -55,6 +63,10 @@ export function NewSession({ currentId }: { currentId?: string }) {
           </button>)}
           {!filtered.length && <p className="muted p-3">没有匹配的主机</p>}
         </div>
+        {busy && pending.length > 0 && <button className="danger-text" onClick={() => window.cola.sshDisconnect(pending.at(-1)!.id)}>取消连接</button>}
+        <button disabled={!!busy} onClick={async () => {
+          try { await local(); dialog.current?.close(); } catch (err) { setError((err as Error).message); }
+        }}><Icon name="local"/>本地终端</button>
         {error && <p role="alert" className="error p-2">{error}</p>}
         <button className="add-host" disabled={!!busy} onClick={() => {
           dialog.current?.close();

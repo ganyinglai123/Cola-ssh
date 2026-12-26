@@ -1,3 +1,5 @@
+import { Security } from '../settings/Security';
+import type { LoginSecrets } from '@shared/types/security';
 import { confirmAction } from '../../lib/confirm';
 import { useEffect, useRef, useState } from 'react';
 import { atomWithStorage } from 'jotai/utils';
@@ -8,7 +10,7 @@ import { ConnectDialog } from './components/ConnectDialog';
 import { connectionsAtom } from '../../stores/connection-atoms';
 import { terminalSessionsAtom } from '../../stores/terminal-atoms';
 import { Icon } from '../../Icon';
-import { useOpenSession, connectionOf, maskAtom, recentAtom } from '../terminal/open-session';
+import { useSessionActions, connectionOf, maskAtom, recentAtom } from '../terminal/open-session';
 import { cola } from '../../lib/api';
 
 const favoritesAtom = atomWithStorage<string[]>('cola-favorites', []);
@@ -20,7 +22,7 @@ function message(err: unknown) {
 export function ConnectionCenter() {
   const [connections, setConnections] = useAtom(connectionsAtom);
   const sessions = useAtomValue(terminalSessionsAtom);
-  const open = useOpenSession();
+  const { open, local } = useSessionActions();
   const [dialog, setDialog] = useState<SSHConnectionConfig | 'new' | null>(null);
   const [pending, setPending] = useState('');
   const [loading, setLoading] = useState(true);
@@ -52,14 +54,14 @@ export function ConnectionCenter() {
     return () => window.removeEventListener('cola:new-connection', create);
   }, []);
 
-  async function connect(config: SSHConnectionConfig, forceNew = false) {
+  async function connect(config: SSHConnectionConfig, forceNew = false, once?: LoginSecrets) {
     if (pending) return;
     setError('');
     setPending(config.id);
     try {
-      await open(config, forceNew);
+      await open(config, forceNew, once);
     } catch (err) {
-      setError(`「${config.name}」连接失败，${message(err)}。请检查地址、端口和认证信息。`);
+      setError(`「${config.name}」连接失败，${message(err)}`);
     } finally { setPending(''); }
   }
 
@@ -70,7 +72,9 @@ export function ConnectionCenter() {
     setSearch('');
     setFilter('all');
     setError('');
-    if (open) await connect(saved, true);
+    if (open) await connect(saved, true, config.remember === false ? {
+      password: config.password, privateKey: config.privateKey, passphrase: config.passphrase, proxyPassword: config.proxy?.password,
+    } : undefined);
   }
 
   async function remove(config: SSHConnectionConfig) {
@@ -191,9 +195,11 @@ export function ConnectionCenter() {
           <h1>连接你的第一台主机</h1>
           <p>新建 SSH 连接，或从 JSON 文件导入已有配置。</p>
           <div className="actions">{actions}</div>
+          <button className="empty-local" onClick={() => local().catch(e => setError(message(e)))}><Icon name="local"/>打开本地终端</button>
           {notice}
         </div> : <>
           {notice}
+          <Security legacyNotice={connections.some(c => c.saved?.legacy)} />
           <div className="host-scroll">
             <div className="host-row host-heading">
               <span />

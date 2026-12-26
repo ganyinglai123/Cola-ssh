@@ -39,16 +39,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      # The node-gyp bundled with this Electron toolchain imports distutils.
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
       - name: Install locked dependencies
         run: |
-          echo "PYTHON=$(python -c 'import sys; print(sys.executable)')" >> "$GITHUB_ENV"
-          python -c 'import distutils'
           npm install -g pnpm@12.31.0
           pnpm install --frozen-lockfile
+          pnpm run setup:electron
           node -e "require('assert').strictEqual(process.arch, process.env.TARGET_ARCH)"
       - name: Build app
         run: |

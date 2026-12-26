@@ -1,7 +1,9 @@
 import path from 'node:path';
 import { isUtf8 } from 'node:buffer';
-import { createReadStream, createWriteStream } from 'node:fs';
-import { pipeline } from 'node:stream/promises';
+import { createReadStream } from 'node:fs';
+import { randomUUID, createHash } from 'node:crypto';
+import { open, unlink, rename, lstat, link } from 'node:fs/promises';
+import { close, create, existsFile, ensureFree, renameFresh, remove, write, FileError, child, absolute } from './remote';
 import { SSHService } from '../ssh/ssh.service';
 import type { SFTPFileInfo } from '../../../shared/types/ssh';
 
@@ -45,16 +47,19 @@ export class SFTPService {
     }
     const data = Buffer.concat(chunks);
     if (!isUtf8(data) || data.includes(0)) throw new Error('仅支持编辑 UTF-8 文本，请下载此文件查看');
-    return data.toString('utf8');
+    return { text:data.toString('utf8'), version:createHash('sha256').update(data).digest('hex') };
   }
 
-  static async write(sessionId: string, remotePath: string, content: string) {
+  static async write(sessionId: string, remotePath: string, content: string, expected: string) {
     const sftp = await channel(sessionId);
     if (Buffer.byteLength(content) > maxTextSize) throw new Error('文本超过 2 MB，无法保存');
+    await existsFile(sftp, remotePath);
+    const latest = await this.read(sessionId, remotePath);
+    if (!expected || latest.version !== expected) throw new Error('远端内容已变更，已保留本地草稿。请先复制草稿，再重新打开文件核对。');
     await new Promise<void>((resolve, reject) => {
       sftp.writeFile(remotePath, Buffer.from(content), err => err ? reject(err) : resolve());
     });
-    return { success: true };
+    return { version:createHash("sha256").update(content).digest("hex") };
   }
 
   static async delete(sessionId: string, remotePath: string, isDir = false) {
@@ -77,38 +82,66 @@ export class SFTPService {
 
   static async rename(sessionId: string, oldPath: string, newPath: string) {
     const sftp = await channel(sessionId);
-    await new Promise<void>((resolve, reject) => {
-      sftp.rename(oldPath, newPath, err => err ? reject(err) : resolve());
-    });
+    await renameFresh(sftp, absolute(oldPath), absolute(newPath));
     return { success: true };
   }
 
-  static async download(sessionId: string, remotePath: string, localPath: string) {
+  static async download(sessionId: string, remotePath: string, localPath: string, signal: AbortSignal, report: (bytes:number,total:number) => void) {
     const sftp = await channel(sessionId);
-    await pipeline(sftp.createReadStream(remotePath), createWriteStream(localPath));
-    return { success: true };
-  }
-
-  static async upload(sessionId: string, localPath: string, remotePath: string, report: (bytes: number) => void) {
-    const sftp = await channel(sessionId);
-    const handle = await new Promise<Buffer>((resolve, reject) => {
-      sftp.open(remotePath, 'wx', (err, file) => err ? reject(err) : resolve(file));
-    });
+    const meta = await existsFile(sftp,remotePath);
+    const prior = await lstat(localPath).catch(err => { if (err.code !== 'ENOENT') throw err; return undefined; });
+    if (prior && !prior.isFile()) throw new FileError('目标不是普通文件');
+    const tmp = path.join(path.dirname(localPath),'.cola-' + randomUUID() + '.part');
+    const file = await open(tmp,'wx',0o600);
     let sent = 0;
     try {
-      for await (const chunk of createReadStream(localPath)) {
-        await new Promise<void>((resolve, reject) => {
-          sftp.write(handle, chunk, 0, chunk.length, sent, err => err ? reject(err) : resolve());
-        });
-        // Count acknowledged remote writes, never bytes buffered locally.
-        sent += chunk.length;
-        report(sent);
-      }
-    } finally {
-      await new Promise<void>((resolve, reject) => {
-        sftp.close(handle, err => err ? reject(err) : resolve());
-      });
+      try {
+        report(0,meta.size);
+        for await (const data of sftp.createReadStream(remotePath)) {
+          signal.throwIfAborted();
+          await file.writeFile(data);
+          sent += data.length;
+          report(sent,meta.size);
+        }
+        await file.sync();
+      } finally { await file.close(); }
+      const latest = await existsFile(sftp,remotePath);
+      if (sent !== meta.size || latest.size !== meta.size || meta.mtime !== latest.mtime) throw new FileError('远程文件已变化，请重新下载');
+      signal.throwIfAborted();
+      if (prior) {
+        const now = await lstat(localPath);
+        if (now.ino !== prior.ino || now.ctimeMs !== prior.ctimeMs || !now.isFile()) throw new FileError('本地文件已变更，请重新选择位置');
+        await rename(tmp,localPath);
+      } else await link(tmp,localPath);
+      return sent;
+    } finally { await unlink(tmp).catch(() => {}); }
+  }
+
+  static async upload(sessionId: string, localPath: string, remotePath: string, signal: AbortSignal, report: (bytes: number) => void) {
+    const sftp = await channel(sessionId);
+    await ensureFree(sftp,remotePath);
+    const original = await lstat(localPath);
+    if (!original.isFile()) throw new FileError('仅支持普通文件');
+    const tmp = child(path.posix.dirname(remotePath),'.cola-' + randomUUID() + '.part');
+    const handle = await create(sftp,tmp);
+    let sent = 0;
+    try {
+      try {
+        for await (const chunk of createReadStream(localPath,{signal})) {
+          signal.throwIfAborted();
+          await write(sftp,handle,chunk,sent);
+          sent += chunk.length;
+          report(sent);
+        }
+      } finally { await close(sftp,handle); }
+      const now = await lstat(localPath);
+      if (sent !== original.size || now.ctimeMs !== original.ctimeMs || now.ino !== original.ino) throw new FileError('本地文件已变化，请重试');
+      signal.throwIfAborted();
+      await renameFresh(sftp,tmp,remotePath);
+      return sent;
+    } catch (err) {
+      await remove(sftp,tmp).catch(() => {});
+      throw err;
     }
-    return sent;
   }
 }

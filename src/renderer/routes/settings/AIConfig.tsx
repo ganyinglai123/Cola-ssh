@@ -46,7 +46,7 @@ export function AIConfig({ onSaved }: { onSaved?: () => void }) {
       const next = action === 'load' ? await window.cola.getAISettings() :
         action === 'reset' ? await window.cola.resetAISettings() : await window.cola.saveAISettings(draft);
       setSaved(next);
-      setDraft({ provider: next.provider, model: next.model, baseURL: next.baseURL, noKey: next.noKey, apiKey: '' });
+      setDraft({ provider: next.provider, model: next.model, baseURL: next.baseURL, noKey: next.noKey, stream: next.stream, apiKey: '' });
       if (action !== 'load') {
         window.dispatchEvent(new Event('cola:ai-changed'));
         onSaved?.();
@@ -83,6 +83,7 @@ export function AIConfig({ onSaved }: { onSaved?: () => void }) {
               update({ provider, baseURL: defaults.baseURL, model: defaults.model, apiKey: '', noKey: provider === saved.provider && saved.noKey });
             }}>
               <option value="openai">OpenAI 兼容（含自定义服务）</option>
+              <option value="responses">OpenAI Responses</option>
               <option value="anthropic">Anthropic</option>
             </select>
           </label>
@@ -93,7 +94,11 @@ export function AIConfig({ onSaved }: { onSaved?: () => void }) {
           <label>模型名称
             <input required spellCheck={false} value={draft.model} disabled={!!busy} onChange={e => update({ model: e.target.value })} placeholder={providers[draft.provider].model} />
           </label>
-          {draft.provider === 'openai' && <label className="no-key">
+          <label className="no-key">
+            <input type="checkbox" checked={draft.stream !== false} disabled={!!busy} onChange={e => update({ stream: e.target.checked })} />
+            流式显示回复
+          </label>
+          {draft.provider !== 'anthropic' && <label className="no-key">
             <input type="checkbox" checked={draft.noKey} disabled={!!busy} onChange={e => update({ noKey: e.target.checked, apiKey: '' })} />
             自定义服务无需密钥
           </label>}
@@ -102,7 +107,7 @@ export function AIConfig({ onSaved }: { onSaved?: () => void }) {
               onChange={e => update({ apiKey: e.target.value })}
               placeholder={!reuse ? '输入此接口的密钥' : saved.source === 'saved' ? '已保存，留空保留原密钥' : '已读取环境变量，留空继续使用'} />
           </label>}
-          <p className="text-xs muted">密钥加密保存在本机。测试会发送一条简短请求，可能产生少量费用。</p>
+          <p className="text-xs muted">密钥用系统加密保存。测试仅发送简短问题，可能产生少量费用。</p>
           {error && <p role="alert" className="error">{error}</p>}
           {notice && <p role="status" className="ai-success">{notice}</p>}
           <div className="flex items-center gap-2">

@@ -1,5 +1,7 @@
+import { autoReconnectAtom, toolAtom } from '../../stores/terminal-atoms';
 import { completionEnabled } from '../terminal/completion';
 import { highlightPalette } from '../terminal/highlight';
+import { Security } from './Security';
 import { AIConfig } from './AIConfig';
 import { useEffect } from 'react';
 import { useAtom } from 'jotai';
@@ -9,6 +11,8 @@ import { saveSettings } from '../../lib/settings';
 import { Icon } from '../../Icon';
 
 export function SettingsPage() {
+  const [, setTool] = useAtom(toolAtom);
+  const [auto, setAuto] = useAtom(autoReconnectAtom);
   const [completion, setCompletion] = useAtom(completionEnabled);
   const [settings, setSettings] = useAtom(terminalSettingsAtom);
   const { fontSize, fontFamily, themeId, webglEnabled } = settings;
@@ -18,7 +22,7 @@ export function SettingsPage() {
 
   return <div className="page settings">
     <div className="flex items-center justify-between"><h1>终端设置</h1>
-      <div className="flex items-center gap-2"><AIConfig /></div>
+      <div className="flex items-center gap-2"><button className="btn" onClick={() => setTool('shortcuts')}><Icon name="command"/>快捷键</button><Security /><AIConfig /></div>
     </div>
     <div className="settings-grid">
       <div>
@@ -51,7 +55,7 @@ export function SettingsPage() {
           </select>
         </label>
         <label className="flex items-center gap-4">字号
-          <input type="range" aria-label="字号" min={10} max={20} value={fontSize} className="flex-1"
+          <input type="range" aria-label="字号" min={10} max={26} value={fontSize} className="flex-1"
             onChange={e => setSettings({ ...settings, fontSize: Number(e.target.value) })} />
           <span className="tabular-nums">{fontSize} px</span>
         </label>
@@ -69,6 +73,17 @@ export function SettingsPage() {
           <span>WebGL 渲染加速</span>
           <button role="switch" className="switch" aria-label="WebGL 渲染加速" aria-checked={webglEnabled}
             onClick={() => setSettings({ ...settings, webglEnabled: !webglEnabled })}><span /></button>
+        </div>
+        <div className="flex items-center justify-between mt-4">
+          <span>网络异常后自动重连 <span className="text-xs muted">最多 3 次</span></span>
+          <button role="switch" aria-label="网络异常后自动重连" className="switch" aria-checked={auto} onClick={() => setAuto(!auto)}><span/></button>
+        </div>
+        <label>回滚行数<select className="field" aria-label="回滚行数" value={settings.scrollback} onChange={e => setSettings({ ...settings, scrollback:Number(e.target.value) })}>
+          {[1000,5000,10000,30000,50000].map(v => <option key={v} value={v}>{v.toLocaleString()} 行</option>)}</select></label>
+        <label>光标形状<select className="field" aria-label="光标形状" value={settings.cursorStyle} onChange={e => setSettings({ ...settings, cursorStyle:e.target.value as typeof settings.cursorStyle })}>
+          <option value="block">方块</option><option value="bar">竖线</option><option value="underline">下划线</option></select></label>
+        <div className="flex items-center justify-between mt-4">
+          <span>光标闪烁</span><button role="switch" className="switch" aria-label="光标闪烁" aria-checked={settings.cursorBlink} onClick={() => setSettings({ ...settings, cursorBlink:!settings.cursorBlink })}><span/></button>
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
-import { app, safeStorage } from 'electron';
+import { app } from 'electron';
+import { seal, unseal } from '../secrets';
 import fs from 'node:fs';
 import path from 'node:path';
 import { providers, type AIDraft, type AISettings, type AIEndpoint } from '../../../shared/types/ai';
@@ -8,16 +9,17 @@ type Stored = AIEndpoint & { encrypted?: string; noKey: boolean };
 
 function endpoint(input: AIEndpoint): AIEndpoint {
   const { provider } = input;
-  if (provider !== 'openai' && provider !== 'anthropic') throw new Error('请先选择服务类型');
+  if (provider !== 'openai' && provider !== 'anthropic' && provider !== 'responses') throw new Error('请先选择服务类型');
   const model = input.model.trim();
-  if (!model || /[\r\n]/.test(model)) throw new Error('请填写模型名称');
+  if (!model || model.length > 256 || /[\r\n]/.test(model)) throw new Error('请填写模型名称');
   let url: URL;
   try { url = new URL(input.baseURL.trim()); } catch { throw new Error('请输入完整的接口地址'); }
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) {
     throw new Error('请填写 HTTP 或 HTTPS 基础地址，不要附带密钥或查询参数');
   }
-  const baseURL = url.href.replace(/\/+$/, '').replace(provider === 'openai' ? /\/chat\/completions$/ : /\/v1\/messages$/, '');
-  return { provider, model, baseURL };
+  const suffix = provider === 'openai' ? /\/chat\/completions$/ : provider === 'responses' ? /\/responses$/ : /\/v1(?:\/messages)?$/;
+  const baseURL = url.href.replace(/\/+$/, '').replace(suffix, '');
+  return { provider, model, baseURL, stream: input.stream !== false };
 }
 
 function environment() {
@@ -51,23 +53,24 @@ export function getAISettings(): AISettings {
   return { ...endpoint(config), noKey: config.noKey, source, configured: source !== 'none' || config.noKey };
 }
 
-export function resolveAISettings(draft?: AIDraft): AIDraft {
+export async function resolveAISettings(draft?: AIDraft): Promise<AIDraft> {
   const stored = read();
   const config = endpoint(draft ?? stored ?? environment());
   const noKey = draft?.noKey ?? stored?.noKey ?? false;
   if (noKey) {
-    if (config.provider !== 'openai' || config.baseURL === providers.openai.baseURL) throw new Error('免密模式仅适用于自定义 OpenAI 兼容服务');
+    if (config.provider === 'anthropic' || new URL(config.baseURL).hostname === 'api.openai.com') throw new Error('免密模式仅适用于自定义 OpenAI 兼容服务');
     return { ...config, noKey, apiKey: '' };
   }
   let apiKey = draft?.apiKey.trim() || '';
   if (!apiKey && stored?.encrypted && matches(config, stored)) {
     try {
-      const secret = JSON.parse(safeStorage.decryptString(Buffer.from(stored.encrypted, 'base64')));
+      const secret = JSON.parse(await unseal(stored.encrypted));
       if (matches(config, secret)) apiKey = secret.apiKey;
     } catch { throw new Error('无法解密本机密钥，请重新填写 API Key'); }
   }
   if (!apiKey && matches(config, environment())) apiKey = environment().apiKey;
   if (!apiKey) throw new Error('请为当前接口填写 API Key');
+  if (apiKey.length > 8192 || /[\r\n]/.test(apiKey)) throw new Error('请检查 API Key 格式');
   const url = new URL(config.baseURL);
   if (url.protocol !== 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
     throw new Error('携带密钥的远程接口请使用 HTTPS');
@@ -75,15 +78,12 @@ export function resolveAISettings(draft?: AIDraft): AIDraft {
   return { ...config, apiKey, noKey };
 }
 
-export function saveAISettings(draft: AIDraft) {
+export async function saveAISettings(draft: AIDraft) {
   const current = read();
-  const { apiKey, ...settings } = resolveAISettings(draft);
+  const { apiKey, ...settings } = await resolveAISettings(draft);
   const stored: Stored = { ...settings };
   if (!settings.noKey && draft.apiKey.trim()) {
-    if (!safeStorage.isEncryptionAvailable() || (process.platform === 'linux' && safeStorage.getSelectedStorageBackend() === 'basic_text')) {
-      throw new Error('系统密钥存储不可用，请先解锁钥匙串或使用环境变量');
-    }
-    stored.encrypted = safeStorage.encryptString(JSON.stringify({ ...settings, apiKey })).toString('base64');
+    stored.encrypted = await seal(JSON.stringify({ ...settings, apiKey }));
   } else if (!settings.noKey && current && matches(current, settings)) {
     stored.encrypted = current.encrypted;
   }

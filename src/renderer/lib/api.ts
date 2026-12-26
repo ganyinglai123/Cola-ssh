@@ -1,3 +1,4 @@
+import type { SessionRequest } from '@shared/types/security';
 import type { ColaApi } from '../../preload/index';
 
 declare global {
@@ -14,13 +15,13 @@ export function getColaApi(): ColaApi {
 }
 
 export const cola = {
-  connect: (config: any) => getColaApi().sshConnect(config),
+  connect: (config: SessionRequest) => getColaApi().sshConnect(config),
   disconnect: (sessionId: string) => getColaApi().sshDisconnect(sessionId),
   attach: (sessionId: string) => getColaApi().sshAttach(sessionId),
   write: (sessionId: string, data: string | Uint8Array) => getColaApi().sshWrite(sessionId, data),
   resize: (sessionId: string, cols: number, rows: number) => getColaApi().sshResize(sessionId, cols, rows),
-  exec: (sessionId: string, command: string) => getColaApi().sshExec(sessionId, command),
-  onData: (callback: (data: { sessionId: string; data: string }) => void) => getColaApi().onSshData(callback),
+  sample: (id: string) => getColaApi().sshSample(id),
+  onData: (id: string, callback: (data: Uint8Array) => void) => getColaApi().onSshData(id, callback),
   onStatus: (callback: (status: any) => void) => getColaApi().onSshStatus(callback),
   getConnections: () => getColaApi().getConnections(),
   addConnection: (config: any) => getColaApi().addConnection(config),
@@ -30,7 +31,7 @@ export const cola = {
   exportConnections: () => getColaApi().exportConnections(),
   sftpList: (sessionId: string, remotePath: string) => getColaApi().sftpList(sessionId, remotePath),
   sftpRead: (sessionId: string, remotePath: string) => getColaApi().sftpRead(sessionId, remotePath),
-  sftpWrite: (sessionId: string, remotePath: string, content: string) => getColaApi().sftpWrite(sessionId, remotePath, content),
+  sftpWrite: (sessionId: string, remotePath: string, content: string, version: string) => getColaApi().sftpWrite(sessionId, remotePath, content, version),
   sftpDelete: (sessionId: string, remotePath: string, isDir = false) => getColaApi().sftpDelete(sessionId, remotePath, isDir),
   sftpMkdir: (sessionId: string, remotePath: string) => getColaApi().sftpMkdir(sessionId, remotePath),
   sftpRename: (sessionId: string, oldPath: string, newPath: string) => getColaApi().sftpRename(sessionId, oldPath, newPath),
@@ -39,7 +40,5 @@ export const cola = {
   startPortForward: (config: any) => getColaApi().startPortForward(config),
   stopPortForward: (id: string) => getColaApi().stopPortForward(id),
   listPortForwards: () => getColaApi().listPortForwards(),
-  getSystemStats: () => getColaApi().getSystemStats(),
-  aiChat: (messages: any[]) => getColaApi().aiChat(messages),
-  aiExplain: (command: string) => getColaApi().aiExplain(command),
+
 };

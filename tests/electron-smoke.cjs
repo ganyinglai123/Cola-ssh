@@ -3,19 +3,27 @@ const { _electron } = require('playwright-core');
 const path = require('node:path');
 const os = require('node:os');
 const gallery = process.argv.includes('--gallery');
+const suite = ['security','workspace','files','assistant','profiles','reliability','showcase'].find(key => process.argv.includes('--' + key));
+const checks = suite ? require('./' + suite + '.cjs') : undefined;
 async function start() {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'cola-test-'));
   console.log('Test data and screenshots', profile);
+  if (checks?.before) checks.before(profile, server.address().port);
   const app = await _electron.launch({
     executablePath: process.env.COLABIN || require('electron'),
     args: [
       ...(process.env.COLABIN ? [] : ['.']),
       ...(gallery ? ['--force-device-scale-factor=2'] : []),
+      ...(process.platform === 'darwin' ? ['--use-mock-keychain'] : []),
       '--user-data-dir=' + profile,
     ],
     env: {
       ...process.env,
       NODE_ENV: 'production',
+      SHELL: process.platform === 'win32' ? undefined : '/bin/sh',
+      ZDOTDIR: profile,
+      HISTFILE: path.join(profile, 'history'),
+      ENV: '', BASH_ENV: '',
       VITE_DEV_SERVER: '',
       ANTHROPIC_API_KEY: '',
       OPENAI_API_KEY: '',
@@ -28,7 +36,7 @@ async function start() {
     await app.close();
     throw new Error('Refusing to run without an isolated profile');
   }
-  p.setDefaultTimeout(7000);
+  p.setDefaultTimeout(10500);
   return { app, p, profile };
 }
 const assert = require('node:assert/strict'),
@@ -71,6 +79,11 @@ function serve(s) {
     if (entries.length) s.name(i, entries);
     else s.status(i, 1);
   });
+  s.on('LSTAT',(i,f) => files.has(f) || dirs.has(f) ? s.attrs(i,attrs(f)) : s.status(i,2));
+  s.on('RENAME',(i,from,to) => {
+    if (!files.has(from) || files.has(to)) return s.status(i,4);
+    files.set(to,files.get(from)); files.delete(from); s.status(i,0);
+  });
   s.on('CLOSE', (i) => s.status(i, 0));
   s.on('OPEN', (i, f, flags) => {
     const m = utils.sftp.flagsToString(flags);
@@ -85,7 +98,7 @@ function serve(s) {
   });
   s.on('WRITE', (i, h, o, b) => {
     files.set(String(h), Buffer.concat([files.get(String(h)).subarray(0, o), b]));
-    if (String(h).endsWith('archive.bin')) setTimeout(() => s.status(i, 0), 65);
+    if (String(h).endsWith('.part')) setTimeout(() => s.status(i, 0), 65);
     else s.status(i, 0);
   });
   s.on('MKDIR', (i, f) => {
@@ -103,13 +116,25 @@ function serve(s) {
   s.on('FSTAT', (i, h) => s.attrs(i, attrs(String(h))));
 }
 let firstShell;
-const server = new Server({ hostKeys: [utils.generateKeyPairSync('ed25519').private] }, (client) => {
+let auths = 0;
+const hostKey = utils.generateKeyPairSync('ed25519');
+const server = new Server({ hostKeys: [hostKey.private] }, (client) => {
   client
     .on('error', () => {})
-    .on('authentication', (ctx) =>
-      ctx.method === 'password' && ctx.password === 'demo-test' ? ctx.accept() : ctx.reject(),
-    )
+    .on('authentication', (ctx) => {
+      auths++;
+      if (ctx.username === 'two-step' && ctx.method === 'keyboard-interactive') {
+        ctx.prompt([{ prompt: '动态验证码', echo: false }], answers => answers[0] === '123456' ? ctx.accept() : ctx.reject());
+      } else if (ctx.username !== 'two-step' && ctx.method === 'password' && ctx.password === 'demo-test') ctx.accept();
+      else ctx.reject();
+    })
     .on('ready', () => {
+      client.on('tcpip', (accept, reject, info) => {
+        if (info.destIP !== '127.0.0.1' || info.destPort !== 8808) return reject();
+        const stream = accept();
+        stream.on('data', data => stream.write(data));
+        stream.on('error', () => {});
+      });
       client.on('session', (accept) => {
         const se = accept();
         se.on('pty', (a, r, info) => {
@@ -217,6 +242,16 @@ async function test() {
     await shot(name);
   };
   try {
+    if (checks) {
+      await checks({
+        app,p,profile,btn,nav,label,txt,base,files,dirs,port: server.address().port,check,
+        shell: () => shell, firstShell: () => firstShell, received: () => received, windows, requests,
+        count: () => connections, auths: () => auths,
+      });
+      assert.deepEqual(errors, []);
+      console.log('PASS', suite);
+      return;
+    }
     if (gallery) {
       await require('./gallery.cjs')({
         app,
@@ -248,6 +283,13 @@ async function test() {
     await label('端口').fill(String(server.address().port));
     await label('密码').fill('demo-test');
     await btn('保存并连接').click();
+    await txt('验证服务器身份').waitFor();
+    const fingerprint = 'SHA256:' + require('node:crypto').createHash('sha256')
+      .update(utils.parseKey(hostKey.private).getPublicSSH()).digest('base64').replace(/=+$/, '');
+    await txt(fingerprint).waitFor();
+    assert.equal(connections, 0);
+    await check('trust');
+    await btn('信任并保存').click();
     await p.locator('.xterm').waitFor();
     await check('term');
     await p.keyboard.type('git ');
@@ -303,7 +345,13 @@ async function test() {
     await label('文件内容').waitFor();
     assert.match(await label('文件内容').inputValue(), /中文长内容/);
     await check('files');
+    const initialText=files.get('/home/demo/readme.txt');
+    files.set('/home/demo/readme.txt',Buffer.from('changed on server'));
     await label('文件内容').fill('短\n行');
+    await btn('保存').click();
+    await p.getByText(/远端内容已变更/).waitFor();
+    assert.equal(String(files.get('/home/demo/readme.txt')),'changed on server');
+    files.set('/home/demo/readme.txt',initialText);
     await nav('连接中心');
     await check('list');
     await btn('进入终端').click();
@@ -342,7 +390,7 @@ async function test() {
     await check('uploading');
     await nav('终端');
     await btn('关闭 本地测试').click();
-    await p.getByText(/上传会中断/).waitFor();
+    await p.getByText(/传输会中断/).waitFor();
     await btn('取消').click();
     await nav('文件');
     await uploads.getByText('3 / 4 完成').waitFor();
@@ -360,8 +408,13 @@ async function test() {
     const existing = await p.evaluate(() => window.cola.getConnections());
     const exported = await p.evaluate(() => window.cola.exportConnections());
     assert.equal(exported.connections[0].password, undefined);
+    assert.equal(existing[0].password, undefined);
+    assert.equal(existing[0].saved.password, true);
+    assert.equal((await p.evaluate(() => window.cola.trustedHosts()))[0].fingerprint, fingerprint);
+    assert.equal(JSON.stringify(existing).includes('demo-test'), false);
     const data = Array.from({ length: 10 }, (_, i) => ({
       ...existing[0],
+      password: i === 0 ? 'demo-test' : undefined,
       group: i % 3 === 1 ? '项目测试' : '实验室',
       name: i === 0 ? '开发环境' : '测试服务器' + i,
       host: i === 0 ? '127.0.0.1' : 'server-' + i + '.example.test',

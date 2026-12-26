@@ -3,12 +3,17 @@ import react from '@vitejs/plugin-react';
 import path from 'node:path';
 
 export default defineConfig({
-  root: __dirname,
-  plugins: [react()],
+  root: import.meta.dirname,
+  plugins: [react(), {
+    name: 'cola-content-security-policy',
+    apply: 'build',
+    transformIndexHtml: html => html.replace('<head>', `<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'none'; base-uri 'none'; form-action 'none'">`),
+  }],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, '..'),
-      '@shared': path.resolve(__dirname, '../shared'),
+      '@': path.resolve(import.meta.dirname, '..'),
+      '@shared': path.resolve(import.meta.dirname, '../shared'),
     },
   },
   server: {
@@ -17,7 +22,7 @@ export default defineConfig({
   },
   base: './',
   build: {
-    outDir: path.resolve(__dirname, '../../dist/renderer'),
+    outDir: path.resolve(import.meta.dirname, '../../dist/renderer'),
     emptyOutDir: true,
   },
   optimizeDeps: {

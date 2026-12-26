@@ -1,7 +1,9 @@
 allowBuilds:
-  better-sqlite3: true
-  cpu-features: true
-  electron: true
+  node-pty: false
   esbuild: true
-  ssh2: true
+  ssh2: false
+  cpu-features: false
+  electron-winstaller: false
+  app-builder-bin: false
+  electron-builder: false
 enablePrePostScripts: true

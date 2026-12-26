@@ -8,6 +8,9 @@ export interface TerminalSettings {
   fontFamily: string;
   webglEnabled: boolean;
   highlight: boolean;
+  cursorStyle: 'block' | 'bar' | 'underline';
+  cursorBlink: boolean;
+  scrollback: number;
 }
 
 const DEFAULT_SETTINGS: TerminalSettings = {
@@ -16,6 +19,9 @@ const DEFAULT_SETTINGS: TerminalSettings = {
   fontFamily: 'JetBrains Mono, SF Mono, Menlo, Monaco, Consolas, monospace',
   webglEnabled: true,
   highlight: true,
+  cursorStyle: 'block',
+  cursorBlink: true,
+  scrollback: 10000,
 };
 
 export function loadSettings(): TerminalSettings {

@@ -4,7 +4,7 @@
 
 ## 本地验证
 
-按 [README](README.md#从源码运行) 安装依赖并重建原生模块。从 main 新建独立分支，每次提交聚焦一个问题。主进程与 preload 变更后需要重启，操作前先结束正在使用的 SSH 会话。
+按 [README](README.md#从源码运行) 安装依赖并准备 Electron。从 main 新建独立分支，每次提交聚焦一个问题。主进程与 preload 变更后需要重启，操作前先结束正在使用的 SSH 会话。
 
 | 位置 | 职责 |
 | --- | --- |
@@ -18,6 +18,8 @@
 pnpm typecheck
 pnpm build
 pnpm test:smoke
+node tests/electron-smoke.cjs --security
+node tests/electron-smoke.cjs --workspace
 ```
 
 测试需要有图形桌面，使用单独的临时目录和随机回环端口。测试命令会打印截图目录。测试界面时请覆盖 900 × 600 及 1280 × 800，确认切换页签不丢失会话、长文件名不遮挡操作按钮。

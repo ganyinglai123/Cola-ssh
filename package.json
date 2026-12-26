@@ -1,6 +1,6 @@
 {
   "name": "cola-ssh",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Desktop SSH and SFTP client with command completion and optional AI assistance",
   "author": "ganyinglai123",
   "license": "SEE LICENSE IN LICENSE",
@@ -8,6 +8,7 @@
   "main": "dist/main/index.js",
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "preview": "pnpm build && node scripts/preview.mjs",
     "build": "pnpm build:main && pnpm build:renderer && pnpm build:preload",
     "build:main": "node scripts/build-main.mjs",
     "build:renderer": "vite build src/renderer",
@@ -19,57 +20,49 @@
     "pack:win": "pnpm build && electron-builder --win --x64 --publish never",
     "typecheck": "tsc --noEmit --composite false",
     "test:smoke": "node tests/electron-smoke.cjs",
-    "rebuild:native": "electron-builder install-app-deps"
+    "setup:electron": "install-electron"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^7.6.12",
-    "@types/node": "^22.10.0",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@types/ssh2": "^1.15.0",
-    "@vitejs/plugin-react": "^4.3.0",
+    "@types/ssh2": "^1.15.6",
+    "@vitejs/plugin-react": "6.4.0",
     "autoprefixer": "^10.4.20",
-    "electron": "^33.0.0",
-    "electron-builder": "^25.0.0",
-    "esbuild": "^0.24.0",
-    "playwright-core": "1.66.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.0",
     "typescript": "^5.7.0",
-    "vite": "^6.0.0"
+    "vite": "8.4.6"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.70.0",
-    "@modelcontextprotocol/sdk": "^1.0.0",
-    "@xterm/addon-attach": "^0.11.0",
-    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-fit": "0.11.0",
     "@xterm/addon-search": "^0.16.0",
     "@xterm/addon-web-links": "^0.12.0",
-    "@xterm/addon-webgl": "0.18.0",
-    "@xterm/xterm": "^5.5.0",
-    "better-sqlite3": "^11.0.0",
-    "chokidar": "^4.0.0",
-    "clsx": "^2.1.1",
-    "drizzle-orm": "^0.38.0",
+    "@xterm/addon-webgl": "0.19.0",
+    "@xterm/xterm": "6.0.0",
     "electron-log": "^5.2.0",
-    "electron-store": "^10.0.0",
-    "electron-updater": "^6.3.0",
     "jotai": "^3.1.1",
-    "openai": "^4.75.0",
+    "node-pty": "1.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "socks": "^2.8.0",
-    "ssh2": "^1.16.0",
-    "tailwind-merge": "^2.6.0",
-    "ws": "^8.18.0"
+    "socks": "^2.8.11",
+    "ssh2": "2.0.0"
   },
   "private": true,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ganyinglai123/Cola-ssh.git"
   },
-  "homepage": "https://github.com/ganyinglai123/Cola-ssh",
+  "homepage": "https://ganyinglai123.github.io/Cola-ssh/",
   "bugs": {
     "url": "https://github.com/ganyinglai123/Cola-ssh/issues"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22.24"
   }
 }

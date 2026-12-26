@@ -14,7 +14,7 @@ for (const name of ['.env', '配置.txt', 'HANDOFF.md', 'ai-settings.json', 'col
 for (const name of ['dist/main/index.js', 'dist/renderer/index.html', 'dist/preload/index.cjs', 'build/icon.png']) {
   assert(fs.statSync(path.join(asar, name)).size > 0, 'Missing ' + name);
 }
-const db = new (load('better-sqlite3'))(':memory:');
+const db = new (require('node:sqlite').DatabaseSync)(':memory:');
 assert.equal(db.prepare('SELECT 1 AS ready').get().ready, 1);
 db.close();
 assert.equal(typeof load('ssh2').Client, 'function');

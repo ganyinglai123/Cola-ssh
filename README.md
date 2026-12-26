@@ -12,6 +12,16 @@
 >
 > **No use by Anthropic or with Claude / Claude Code.** This project is source-available under a custom license.
 
+## 0.2.0 · main 分支预览
+
+- 终端支持本机 Shell、SSH 同屏、最多四格分屏、搜索、标签重排和断线重连。
+- 用 ⌘K 快速切换、⌘D 分屏、⌘J 打开命令库。Windows 使用 Ctrl+Shift 加对应字母。会话菜单提供布局保存、恢复和本地端口转发。
+- 文件传输列表显示双向进度，支持取消和重试。保存文本前检查远程内容，避免直接覆盖已变更的文件。
+- SSH 首次连接需手动核对主机指纹，指纹变化时阻止登录。可用系统加密保存凭据或每次填写。旧凭据需手动从「设置 → 安全」迁移。
+- AI 助手支持流式显示、停止生成、重新生成，以及发送前的常见凭据遮盖。请始终自行检查发送内容。
+
+以下安装包和截图来自 0.1.0。新版功能请按[源码运行说明](#从源码运行)试用。
+
 > [!WARNING]
 > **0.1.0 开发预览，请仅使用隔离测试环境。** 保存的 SSH 密码、私钥和私钥口令会明文写入本机 SQLite，客户端尚未校验服务器主机密钥。请勿连接生产服务器或保存真实敏感凭据。详见[安全说明](SECURITY.md)。
 
@@ -49,17 +59,17 @@
 
 ## 从源码运行
 
-本地验证环境为 macOS Apple Silicon、Node.js 22.24、pnpm 12。Windows x64 已在构建环境验证原生模块，尚未完成真机交互验证。建议在目标操作系统中安装依赖。编译原生扩展时可能需要 Python 和系统 C++ 构建工具。
+使用 Node.js 22.24 或更高版本和 pnpm 12。0.2.0 已在 Apple Silicon 上完成本地桌面测试，Windows 交互仍需真机验证。
 
 ```sh
 git clone https://github.com/ganyinglai123/Cola-ssh.git
 cd Cola-ssh
 pnpm install --frozen-lockfile
-pnpm run rebuild:native
+pnpm run setup:electron
 pnpm dev
 ```
 
-如果遇到 `NODE_MODULE_VERSION` 不匹配，请关闭开发窗口后重新运行 `pnpm run rebuild:native`。升级 Electron 或切换 CPU 架构后也需要重新构建原生模块。
+用 `pnpm run preview` 启动独立预览，主机及设置与常规启动分开。macOS 首次使用系统加密时可能需要确认钥匙串访问。
 
 | 命令 | 作用 |
 | --- | --- |

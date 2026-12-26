@@ -86,6 +86,7 @@ module.exports = async function gallery({
   for (const name of ['构建节点', '应用服务', 'Web 网关']) {
     await nav('连接中心');
     await btn(name).click();
+    if (name === '构建节点') await btn('信任并保存').click();
     await btn('关闭 ' + name).waitFor();
     await p.locator('.xterm:visible').waitFor();
   }

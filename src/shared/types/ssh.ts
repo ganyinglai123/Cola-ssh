@@ -11,12 +11,16 @@ export interface SSHConnectionConfig {
   proxy?: ProxyConfig;
   color?: string;
   group?: string;
+  // Only non-sensitive metadata comes back across the renderer bridge.
+  revision?: number;
+  saved?: { password: boolean; privateKey: boolean; passphrase: boolean; proxyPassword: boolean; legacy: boolean };
+  remember?: boolean;
 }
 
 export interface ProxyConfig {
   host: string;
   port: number;
-  type: 'socks4' | 'socks5' | 'http';
+  type: 'socks4' | 'socks5';
   username?: string;
   password?: string;
 }
@@ -28,16 +32,6 @@ export interface SSHSessionStatus {
   error?: string;
   connectedAt?: number;
   disconnectedAt?: number;
-}
-
-export interface PortForwardConfig {
-  id: string;
-  connectionId: string;
-  type: 'local' | 'remote' | 'dynamic';
-  listenHost: string;
-  listenPort: number;
-  destHost?: string;
-  destPort?: number;
 }
 
 export interface SFTPFileInfo {

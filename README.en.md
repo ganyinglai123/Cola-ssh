@@ -13,8 +13,14 @@ A desktop SSH and SFTP client for managing multiple shells, moving files and tro
 > [!IMPORTANT]
 > **No use by Anthropic or with Claude, Claude Code or other Anthropic models and AI services.** Do not submit this project's code, assets or documentation to those services, even indirectly. The [custom source-available license](LICENSE) permits other users to use, modify, sell and redistribute the software subject to its conditions. The exclusion is incompatible with the [Open Source Definition](https://opensource.org/osd).
 
+## 0.2.0 source preview on main
+
+Open a local shell next to SSH, arrange up to four panes, search scrollback and reconnect in place. Use Cmd+K for quick switching, Cmd+D to split and Cmd+J for parameterized snippets. On Windows use Ctrl+Shift with the same letters. The session menu also offers saved layouts and loopback-only port forwarding. SFTP checks for conflicting edits and reports transfers in both directions.
+
+Verify the fingerprint on first use. Changed host keys block login. New credentials use OS-backed storage or a one-time prompt. Migrate legacy credentials explicitly under Settings → Security. The downloads and screenshots below are for **0.1.0**.
+
 > [!WARNING]
-> Development preview. Saved SSH passwords, private keys and passphrases are stored in plaintext locally. SSH host keys are not verified. Use isolated test hosts and disposable credentials only.
+> 0.1.0 downloads only. Saved SSH passwords, private keys and passphrases are stored in plaintext locally. SSH host keys are not verified. Use isolated test hosts and disposable credentials only.
 
 ## Download the 0.1.0 preview
 
@@ -49,7 +55,7 @@ Tested with Node.js 22.24 and pnpm 12 on macOS arm64. Windows x64 packages are b
 git clone https://github.com/ganyinglai123/Cola-ssh.git
 cd Cola-ssh
 pnpm install --frozen-lockfile
-pnpm run rebuild:native
+pnpm run setup:electron
 pnpm dev
 ```
 
