@@ -18,4 +18,13 @@ const db = new (require('node:sqlite').DatabaseSync)(':memory:');
 assert.equal(db.prepare('SELECT 1 AS ready').get().ready, 1);
 db.close();
 assert.equal(typeof load('ssh2').Client, 'function');
+assert.equal(typeof load('socks').SocksClient.createConnection, 'function');
+assert.equal(typeof load('node-pty').spawn, 'function');
+const prebuild = path.join(resources, 'app.asar.unpacked', 'node_modules', 'node-pty', 'prebuilds',
+  process.platform + '-' + process.arch);
+if (process.platform === 'darwin') {
+  fs.accessSync(path.join(prebuild, 'spawn-helper'), fs.constants.X_OK);
+} else if (process.platform === 'win32') {
+  assert.equal(typeof require(path.join(prebuild, 'conpty.node')).startProcess, 'function');
+}
 console.log('Verified', process.platform, process.arch, 'Electron', process.versions.electron);
