@@ -5,33 +5,31 @@
 
 ![Cola-ssh 多会话终端与命令补全](docs/preview/completion.png)
 
-[下载安装包](#下载-010-预览版) · [查看功能](#管理主机与会话) · [反馈建议](https://github.com/ganyinglai123/Cola-ssh/issues/new/choose)　如果这个工具对你有用，欢迎点右上角的 **Star**。
+[下载安装包](#下载-020-预览版) · [查看功能](#管理主机与会话) · [反馈建议](https://github.com/ganyinglai123/Cola-ssh/issues/new/choose)　如果这个工具对你有用，欢迎点右上角的 **Star**。
 
 > [!IMPORTANT]
 > **禁止 Anthropic 使用本项目。禁止将本项目代码、文档和资源交给 Claude、Claude Code 或其他 Anthropic 模型及服务处理。** 详见 [许可条款](LICENSE)。
 >
 > **No use by Anthropic or with Claude / Claude Code.** This project is source-available under a custom license.
 
-## 0.2.0 · main 分支预览
+## 0.2.0 新功能
 
 - 终端支持本机 Shell、SSH 同屏、最多四格分屏、搜索、标签重排和断线重连。
 - 用 ⌘K 快速切换、⌘D 分屏、⌘J 打开命令库。Windows 使用 Ctrl+Shift 加对应字母。会话菜单提供布局保存、恢复和本地端口转发。
 - 文件传输列表显示双向进度，支持取消和重试。保存文本前检查远程内容，避免直接覆盖已变更的文件。
-- SSH 首次连接需手动核对主机指纹，指纹变化时阻止登录。可用系统加密保存凭据或每次填写。旧凭据需手动从「设置 → 安全」迁移。
+- SSH 首次连接需手动核对主机指纹，指纹变化时阻止登录。可用系统加密保存凭据或每次填写。
 - AI 助手支持流式显示、停止生成、重新生成，以及发送前的常见凭据遮盖。请始终自行检查发送内容。
 
-以下安装包和截图来自 0.1.0。新版功能请按[源码运行说明](#从源码运行)试用。
-
 > [!WARNING]
-> **0.1.0 开发预览，请仅使用隔离测试环境。** 保存的 SSH 密码、私钥和私钥口令会明文写入本机 SQLite，客户端尚未校验服务器主机密钥。请勿连接生产服务器或保存真实敏感凭据。详见[安全说明](SECURITY.md)。
+> **仅供隔离测试，请勿使用生产凭据。** 从 0.1.0 升级时，请先备份数据，再到「设置 → 安全」手动迁移旧凭据。迁移后旧版无法读取加密凭据。详见[安全说明](SECURITY.md)。
 
-## 下载 0.1.0 预览版
+## 下载 0.2.0 预览版
 
 | macOS · Apple Silicon | macOS · Intel | Windows x64 | Windows x64 |
 | :---: | :---: | :---: | :---: |
-| [M 系列芯片 DMG](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-mac-arm64.dmg) | [Intel DMG](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-mac-x64.dmg) | [安装版 EXE](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-win-x64-setup.exe) | [便携版 EXE](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.1.0/Cola-ssh-0.1.0-win-x64-portable.exe) |
+| [M 系列芯片 DMG](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.2.0/Cola-ssh-0.2.0-mac-arm64.dmg) | [Intel DMG](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.2.0/Cola-ssh-0.2.0-mac-x64.dmg) | [安装版 EXE](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.2.0/Cola-ssh-0.2.0-win-x64-setup.exe) | [便携版 EXE](https://github.com/ganyinglai123/Cola-ssh/releases/download/v0.2.0/Cola-ssh-0.2.0-win-x64-portable.exe) |
 
-[发布说明与 SHA-256 校验文件](https://github.com/ganyinglai123/Cola-ssh/releases/tag/v0.1.0) · macOS 仅有临时签名，未经 Apple 公证。Windows 未做发布者签名。
+[发布说明与 SHA-256 校验文件](https://github.com/ganyinglai123/Cola-ssh/releases/tag/v0.2.0) · macOS 仅有临时签名，未经 Apple 公证。Windows 未做发布者签名。
 
 [查看终端原图](docs/preview/completion.png) · [亮色主题](docs/preview/light.png) · [终端设置](docs/preview/settings.png)
 
@@ -55,7 +53,7 @@
 
 ![SFTP 文件列表、配置编辑器与实时上传进度](docs/preview/uploading.png)
 
-以上为 2280 × 1444 的应用实拍截图，可点击查看原图。截图来自隔离测试环境。基础 SSH、命令提示和 SFTP 功能无需配置 AI。
+以上为 2280 × 1444 的应用实拍截图，可点击查看原图。截图来自 0.1.0 的隔离测试环境。基础 SSH、命令提示和 SFTP 功能无需配置 AI。
 
 ## 从源码运行
 

@@ -1,6 +1,6 @@
 # 更新记录
 
-## 0.2.0 · 源码预览
+## [0.2.0](https://github.com/ganyinglai123/Cola-ssh/releases/tag/v0.2.0) · macOS 与 Windows 预览版
 
 - 本地终端、四格分屏、快速切换、标签管理、布局保存、终端搜索、粘贴预览和重连。
 - 系统凭据加密、旧数据迁移、SSH 主机验证、交互认证和 SOCKS 代理配置。
